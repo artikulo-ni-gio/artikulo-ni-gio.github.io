@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#142B4A">
-  <meta name="description" content="About Pelagio Y. Monares Jr., founder and publisher of artikulo ni gio.">
+  <meta name="description" content="Meet Pelagio Y. Monares Jr., founder and publisher of artikulo ni gio.">
   <title>About the Founder | artikulo ni gio</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -31,7 +31,7 @@
 
     html {
       scroll-behavior: smooth;
-      scroll-padding-top: 110px;
+      scroll-padding-top: 100px;
     }
 
     body {
@@ -39,7 +39,7 @@
       color: var(--charcoal);
       background: var(--ivory);
       font-size: 17px;
-      line-height: 1.85;
+      line-height: 1.8;
       min-height: 100vh;
     }
 
@@ -56,7 +56,7 @@
       z-index: -1;
     }
 
-    h1, h2, h3, h4 {
+    h1, h2, h3, h4, .brand-name {
       font-family: "League Spartan", sans-serif;
       font-weight: 700;
       line-height: 1.2;
@@ -167,41 +167,60 @@
       background: rgba(255,255,255,0.05);
     }
 
-    /* PAGE BANNER */
+    /* BANNER */
 
-    .page-banner {
-      max-width: 1200px;
-      margin: 35px auto 0;
+    .hero {
+      max-width: 1250px;
+      margin: 28px auto 0;
       padding: 0 22px;
     }
 
-    .page-banner-inner {
-      background: var(--navy);
-      color: var(--ivory);
-      padding: 45px 35px;
-      border-bottom: 5px solid var(--gold);
+    .banner {
+      width: 100%;
+      display: block;
+      aspect-ratio: 3 / 1;
+      object-fit: cover;
+      border: 1px solid var(--gold);
+    }
+
+    .publication-label {
       text-align: center;
+      margin: 18px 0 20px;
+      color: var(--navy);
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 3px;
     }
 
-    .page-banner h1 {
-      font-size: clamp(36px, 5vw, 55px);
-      margin-bottom: 12px;
+    /* INTRODUCTION */
+
+    .intro {
+      text-align: center;
+      max-width: 900px;
+      margin: auto;
+      padding: 25px 25px 45px;
     }
 
-    .page-banner p {
-      color: #D7DCE3;
-      font-size: 17px;
-      letter-spacing: 1px;
+    .intro h1 {
+      font-size: clamp(35px, 5vw, 54px);
+      color: var(--navy);
+      margin-bottom: 15px;
+    }
+
+    .intro p {
+      font-size: 18px;
+      color: var(--slate);
+      line-height: 1.8;
     }
 
     .gold-line {
       width: 90px;
       height: 3px;
       background: var(--gold);
-      margin: 20px auto;
+      margin: 22px auto;
     }
 
-    /* MAIN */
+    /* MAIN CONTENT */
 
     main {
       max-width: 1100px;
@@ -210,7 +229,7 @@
     }
 
     .section {
-      padding: 55px 0;
+      padding: 48px 0;
       border-top: 1px solid var(--line);
     }
 
@@ -224,40 +243,35 @@
     .section-description {
       color: var(--slate);
       font-size: 16px;
-      margin-bottom: 28px;
-      max-width: 850px;
+      margin-bottom: 25px;
+      max-width: 900px;
       line-height: 1.8;
     }
 
-    .subheading {
-      color: var(--navy);
-      font-size: 25px;
-      margin-bottom: 18px;
-    }
-
-    /* FOUNDER INTRODUCTION */
+    /* FOUNDER PROFILE */
 
     .founder-profile {
       display: grid;
-      grid-template-columns: 330px 1fr;
-      gap: 38px;
+      grid-template-columns: 300px 1fr;
+      gap: 35px;
       align-items: start;
-      margin-top: 28px;
+      margin-top: 25px;
     }
 
-    .founder-photo-wrap {
+    .founder-photo-frame {
       background: var(--white);
       padding: 12px;
       border: 1px solid var(--line);
       border-bottom: 5px solid var(--gold);
+      box-shadow: 0 5px 18px rgba(20,43,74,0.07);
     }
 
     .founder-photo {
       width: 100%;
-      height: 430px;
-      object-fit: cover;
-      object-position: center top;
       display: block;
+      object-fit: cover;
+      max-height: 410px;
+      object-position: center top;
     }
 
     .photo-caption {
@@ -265,11 +279,12 @@
       padding: 13px 5px 5px;
       color: var(--slate);
       font-size: 13px;
+      line-height: 1.6;
     }
 
     .founder-name {
       color: var(--navy);
-      font-size: clamp(29px, 4vw, 39px);
+      font-size: clamp(28px, 4vw, 39px);
       margin-bottom: 8px;
     }
 
@@ -278,57 +293,71 @@
       font-size: 14px;
       font-weight: bold;
       letter-spacing: 1px;
-      margin-bottom: 22px;
-    }
-
-    .biography p {
-      font-size: 17px;
-      line-height: 1.95;
-      text-align: justify;
-      margin-bottom: 18px;
-    }
-
-    .profile-facts {
-      background: rgba(255,255,255,0.82);
-      border-left: 5px solid var(--gold);
-      padding: 23px 27px;
-      margin-top: 25px;
-    }
-
-    .profile-facts h3 {
-      color: var(--navy);
-      font-size: 22px;
-      margin-bottom: 13px;
-    }
-
-    .profile-facts ul {
-      padding-left: 23px;
-    }
-
-    .profile-facts li {
-      font-size: 16px;
-      line-height: 1.85;
-      margin-bottom: 8px;
-    }
-
-    /* TEXT CONTENT */
-
-    .article-content {
-      background: rgba(255,255,255,0.80);
-      border-left: 5px solid var(--gold);
-      padding: 30px 35px;
-      margin-top: 22px;
-    }
-
-    .article-content p {
-      font-size: 17px;
-      line-height: 1.95;
-      text-align: justify;
       margin-bottom: 20px;
     }
 
-    .article-content p:last-child {
+    .founder-bio {
+      background: rgba(255,255,255,0.82);
+      border-left: 5px solid var(--gold);
+      padding: 25px 28px;
+    }
+
+    .founder-bio p {
+      margin-bottom: 17px;
+      text-align: justify;
+      line-height: 1.9;
+    }
+
+    .founder-bio p:last-child {
       margin-bottom: 0;
+    }
+
+    .profile-highlights {
+      margin-top: 20px;
+      padding: 22px 25px;
+      background: rgba(255,255,255,0.78);
+      border-bottom: 2px solid var(--gold);
+    }
+
+    .profile-highlights h3 {
+      color: var(--navy);
+      font-size: 22px;
+      margin-bottom: 12px;
+    }
+
+    .profile-highlights ul {
+      padding-left: 23px;
+    }
+
+    .profile-highlights li {
+      padding-left: 5px;
+      margin-bottom: 9px;
+      line-height: 1.8;
+    }
+
+    .profile-highlights li:last-child {
+      margin-bottom: 0;
+    }
+
+    /* PARAGRAPH CONTENT */
+
+    .paragraph-stack {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-top: 22px;
+    }
+
+    .about-paragraph {
+      padding: 23px 27px;
+      background: rgba(255,255,255,0.82);
+      border-bottom: 2px solid var(--gold);
+    }
+
+    .about-paragraph p {
+      font-size: 17px;
+      line-height: 1.95;
+      text-align: justify;
     }
 
     /* EDITORIAL PHILOSOPHY */
@@ -336,145 +365,170 @@
     .philosophy-quote {
       background: var(--navy);
       color: var(--ivory);
-      padding: 40px 35px;
+      padding: 38px 35px;
+      border-left: 6px solid var(--gold);
       margin: 25px 0 28px;
-      border-left: 7px solid var(--gold);
       text-align: center;
     }
 
     .philosophy-quote blockquote {
       font-family: "League Spartan", sans-serif;
-      font-size: clamp(25px, 4vw, 36px);
-      line-height: 1.5;
+      font-size: clamp(24px, 3.5vw, 35px);
       font-weight: 700;
+      line-height: 1.5;
     }
 
-    .quote-label {
+    .quote-mark {
+      display: block;
       color: var(--gold);
-      font-size: 12px;
-      letter-spacing: 2px;
-      margin-top: 18px;
+      font-family: Georgia, serif;
+      font-size: 55px;
+      line-height: 1;
+      margin-bottom: 10px;
+    }
+
+    .quote-credit {
+      color: var(--gold);
+      font-size: 13px;
       font-weight: bold;
+      letter-spacing: 1.5px;
+      margin-top: 22px;
+    }
+
+    /* SPEAKING ENGAGEMENTS */
+
+    .engagement-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      margin-top: 25px;
+    }
+
+    .engagement-card {
+      background: rgba(255,255,255,0.88);
+      border: 1px solid var(--line);
+      border-bottom: 4px solid var(--gold);
+      overflow: hidden;
+    }
+
+    .engagement-card img {
+      width: 100%;
+      height: 270px;
+      display: block;
+      object-fit: cover;
+      object-position: center;
+      background: #E8E4DC;
+    }
+
+    .engagement-info {
+      padding: 22px;
+    }
+
+    .engagement-info h3 {
+      color: var(--navy);
+      font-size: 22px;
+      margin-bottom: 9px;
+    }
+
+    .engagement-info p {
+      color: var(--slate);
+      font-size: 15px;
+      line-height: 1.8;
+      margin-bottom: 10px;
+    }
+
+    .engagement-info p:last-child {
+      margin-bottom: 0;
+    }
+
+    .engagement-topic {
+      color: var(--navy) !important;
+      font-weight: bold;
+    }
+
+    .workshop-card {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: stretch;
+    }
+
+    .workshop-card img {
+      height: 100%;
+      min-height: 280px;
     }
 
     /* YICA */
 
-    .organization-card {
+    .yica-content {
       display: grid;
-      grid-template-columns: 1fr 280px;
-      gap: 30px;
+      grid-template-columns: 1fr 1fr;
+      gap: 25px;
       align-items: center;
-      background: rgba(255,255,255,0.84);
-      border: 1px solid var(--line);
-      border-bottom: 5px solid var(--gold);
-      padding: 30px;
       margin-top: 25px;
     }
 
-    .organization-card h3 {
-      color: var(--navy);
-      font-size: 27px;
-      margin-bottom: 8px;
-    }
-
-    .organization-role {
-      color: var(--gold);
-      font-size: 14px;
-      font-weight: bold;
-      letter-spacing: 0.7px;
-      margin-bottom: 17px;
-    }
-
-    .organization-card p {
-      font-size: 16px;
-      line-height: 1.9;
-      text-align: justify;
-    }
-
-    .organization-image {
-      width: 100%;
-      display: block;
-      object-fit: contain;
-      border: 1px solid var(--line);
+    .yica-pubmat-frame {
       background: var(--white);
-    }
-
-    /* SPEAKING AND WORKSHOP EXPERIENCES */
-
-    .experience-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 25px;
-      margin-top: 28px;
-    }
-
-    .experience-card {
-      background: rgba(255,255,255,0.88);
+      padding: 10px;
       border: 1px solid var(--line);
       border-bottom: 5px solid var(--gold);
-      overflow: hidden;
     }
 
-    .experience-card img {
+    .yica-pubmat {
       width: 100%;
-      height: 270px;
-      object-fit: cover;
       display: block;
-      background: #E5E1D8;
+      height: auto;
     }
 
-    .experience-content {
-      padding: 23px;
+    .yica-text {
+      background: rgba(255,255,255,0.82);
+      padding: 25px;
+      border-left: 5px solid var(--gold);
     }
 
-    .experience-content h3 {
+    .yica-text h3 {
       color: var(--navy);
-      font-size: 23px;
-      margin-bottom: 10px;
+      font-size: 25px;
+      margin-bottom: 14px;
     }
 
-    .experience-content p {
-      color: var(--charcoal);
-      font-size: 15px;
-      line-height: 1.85;
-      margin-bottom: 12px;
+    .yica-text p {
+      text-align: justify;
+      line-height: 1.9;
+      margin-bottom: 16px;
     }
 
-    .experience-tag {
-      display: inline-block;
-      background: var(--navy);
-      color: var(--ivory);
-      padding: 6px 10px;
-      font-size: 11px;
+    .yica-text p:last-child {
+      margin-bottom: 0;
+    }
+
+    .yica-position {
+      color: var(--navy);
       font-weight: bold;
+      font-size: 14px;
       letter-spacing: 0.5px;
     }
 
-    /* EDITORIAL VALUES */
+    /* PURPOSE */
 
-    .values-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 15px;
+    .purpose-note {
+      background: var(--navy);
+      color: var(--ivory);
+      padding: 30px;
+      border-left: 6px solid var(--gold);
       margin-top: 25px;
     }
 
-    .value-card {
-      background: rgba(255,255,255,0.84);
-      padding: 23px;
-      border-bottom: 3px solid var(--gold);
+    .purpose-note h3 {
+      color: var(--gold);
+      font-size: 24px;
+      margin-bottom: 12px;
     }
 
-    .value-card h3 {
-      color: var(--navy);
-      font-size: 21px;
-      margin-bottom: 9px;
-    }
-
-    .value-card p {
-      font-size: 15px;
-      line-height: 1.8;
-      color: var(--slate);
+    .purpose-note p {
+      font-size: 16px;
+      line-height: 1.9;
     }
 
     /* FOOTER */
@@ -523,33 +577,6 @@
 
     /* RESPONSIVE */
 
-    @media (max-width: 800px) {
-      .founder-profile {
-        grid-template-columns: 1fr;
-        gap: 25px;
-      }
-
-      .founder-photo-wrap {
-        max-width: 420px;
-        margin: auto;
-      }
-
-      .founder-photo {
-        height: auto;
-        max-height: 520px;
-        object-fit: contain;
-      }
-
-      .organization-card {
-        grid-template-columns: 1fr;
-      }
-
-      .organization-image {
-        max-width: 350px;
-        margin: auto;
-      }
-    }
-
     @media (max-width: 750px) {
       body {
         font-size: 16px;
@@ -568,13 +595,21 @@
         grid-template-columns: repeat(2, 1fr);
       }
 
-      .page-banner {
-        margin-top: 18px;
+      .hero {
         padding: 0 12px;
+        margin-top: 15px;
       }
 
-      .page-banner-inner {
-        padding: 35px 18px;
+      .banner {
+        aspect-ratio: 2.2 / 1;
+      }
+
+      .intro {
+        padding: 20px 18px 35px;
+      }
+
+      .intro p {
+        font-size: 16px;
       }
 
       main {
@@ -583,54 +618,88 @@
       }
 
       .section {
-        padding: 40px 0;
+        padding: 38px 0;
       }
 
       .section-description {
         font-size: 15px;
       }
 
-      .article-content {
-        padding: 23px 20px;
+      .founder-profile {
+        grid-template-columns: 1fr;
+        gap: 22px;
       }
 
-      .article-content p,
-      .biography p {
+      .founder-photo-frame {
+        max-width: 340px;
+        margin: auto;
+      }
+
+      .founder-photo {
+        max-height: 430px;
+      }
+
+      .founder-bio {
+        padding: 22px 20px;
+      }
+
+      .founder-bio p,
+      .about-paragraph p,
+      .yica-text p {
         font-size: 16px;
         line-height: 1.85;
         text-align: left;
       }
 
-      .profile-facts {
+      .about-paragraph {
         padding: 20px;
       }
 
-      .profile-facts li {
-        font-size: 15px;
-      }
-
-      .experience-grid,
-      .values-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .experience-card img {
-        height: auto;
-        max-height: 350px;
-        object-fit: contain;
-      }
-
-      .organization-card {
-        padding: 22px;
-      }
-
-      .organization-card p {
-        font-size: 15px;
-        text-align: left;
+      .profile-highlights {
+        padding: 20px;
       }
 
       .philosophy-quote {
         padding: 30px 20px;
+      }
+
+      .engagement-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .engagement-card img {
+        height: 240px;
+      }
+
+      .workshop-card {
+        grid-column: auto;
+        display: block;
+      }
+
+      .workshop-card img {
+        min-height: 0;
+        height: 240px;
+      }
+
+      .yica-content {
+        grid-template-columns: 1fr;
+      }
+
+      .yica-pubmat-frame {
+        max-width: 500px;
+        margin: auto;
+      }
+
+      .yica-text {
+        padding: 22px 20px;
+      }
+
+      .purpose-note {
+        padding: 23px;
+      }
+
+      .purpose-note p {
+        font-size: 15px;
       }
     }
 
@@ -678,35 +747,48 @@
     </nav>
   </header>
 
-  <!-- PAGE BANNER -->
+  <!-- WEBSITE BANNER -->
 
-  <section class="page-banner">
-    <div class="page-banner-inner">
-      <h1>ABOUT THE FOUNDER</h1>
-      <div class="gold-line"></div>
-      <p>The Person, the Journey, and the Purpose Behind the Publication</p>
+  <section class="hero">
+    <img class="banner" src="banner.png"
+      alt="artikulo ni gio independent digital publication banner">
+
+    <div class="publication-label">
+      INDEPENDENT DIGITAL PUBLICATION
     </div>
   </section>
+
+  <!-- PAGE INTRODUCTION -->
+
+  <div class="intro">
+    <h1>About the Founder</h1>
+    <div class="gold-line"></div>
+
+    <p>
+      Get to know the person behind the publication, the experiences
+      that shaped his journey, and the principles that continue
+      to guide his work in writing, education, and civic engagement.
+    </p>
+  </div>
 
   <main>
 
     <!-- ABOUT THE FOUNDER -->
 
-    <section class="section" id="founder">
+    <section class="section" id="about-founder">
 
-      <h2 class="section-heading">About the Founder</h2>
+      <h2 class="section-heading">The Person Behind the Publication</h2>
 
       <p class="section-description">
-        A closer look at the individual behind artikulo ni gio,
-        his educational journey, experiences, advocacies, and commitment
-        to meaningful writing.
+        A brief introduction to the founder, his academic journey,
+        professional interests, and involvement in communication
+        and civic-oriented initiatives.
       </p>
 
       <div class="founder-profile">
 
-        <div class="founder-photo-wrap">
-          <img class="founder-photo"
-            src="author.png"
+        <div class="founder-photo-frame">
+          <img class="founder-photo" src="author.png"
             alt="Portrait of Pelagio Y. Monares Jr.">
 
           <div class="photo-caption">
@@ -714,86 +796,77 @@
           </div>
         </div>
 
-        <div class="biography">
+        <div>
+          <h3 class="founder-name">Pelagio Y. Monares Jr.</h3>
 
-          <h2 class="founder-name">PELAGIO Y. MONARES JR.</h2>
+          <p class="founder-role">
+            FOUNDER AND PUBLISHER OF ARTIKULO NI GIO
+          </p>
 
-          <div class="founder-role">
-            FOUNDER AND PUBLISHER | artikulo ni gio
+          <div class="founder-bio">
+
+            <p>
+              Pelagio Y. Monares Jr. is a Bachelor of Arts in Political
+              Science graduate of Holy Trinity University. His academic
+              background and experiences have shaped his interests in
+              governance, public affairs, civic participation, education,
+              research, and the role of communication in society.
+            </p>
+
+            <p>
+              His journey has been closely connected to writing and
+              campus journalism. From his early involvement in his
+              high school publication to his work in the university
+              publication, he has explored different forms of writing
+              and developed an appreciation for journalism as a means
+              of informing, expressing ideas, and examining social realities.
+            </p>
+
+            <p>
+              Beyond writing, he has gained experience in research
+              writing, policy development, and the preparation of
+              legislative documents such as bills, resolutions,
+              and ordinances. He has also participated as a resource
+              speaker in seminars, learning sessions, and journalism
+              workshops, sharing discussions on civic awareness,
+              governance, and writing.
+            </p>
+
+            <p>
+              He has also completed the Professional Teaching
+              Certificate Program (PTCP) at Holy Trinity University,
+              reflecting his interest in education and the development
+              of learners. His experiences in academic work, journalism,
+              and speaking engagements continue to inform his approach
+              to communication and public engagement.
+            </p>
+
+            <p>
+              Through <strong>artikulo ni gio</strong>, he seeks to
+              continue his involvement in writing while creating a
+              platform where ideas can be explored, perspectives can
+              be shared, and readers can engage with subjects that
+              deserve attention. For him, writing remains both a
+              personal pursuit and an opportunity to contribute
+              meaningfully to conversations in society.
+            </p>
+
           </div>
-
-          <p>
-            Pelagio Y. Monares Jr. is a Political Science graduate,
-            writer, campus journalism practitioner, and advocate of
-            civic awareness and intellectual engagement. His academic
-            background and experiences in writing, student publications,
-            research, and civic-oriented activities have shaped his
-            interest in understanding society and communicating ideas
-            through meaningful and responsible expression.
-          </p>
-
-          <p>
-            His journey in writing began through campus journalism,
-            where he developed an appreciation for the role of student
-            publications in informing communities, encouraging
-            discussion, and providing opportunities for young people
-            to express their perspectives. Over the years, he has
-            explored different forms of writing, including news,
-            opinion, editorial, literary, and development communication
-            writing.
-          </p>
-
-          <p>
-            Beyond journalism, his experiences extend to academic
-            research, public policy discussions, and legislative
-            processes. He has gained experience in research writing,
-            policy-making discussions, and the preparation and
-            development of bills, resolutions, and ordinances.
-            These experiences have contributed to his interest in
-            governance, public affairs, civic participation, and
-            the importance of informed public discourse.
-          </p>
-
-          <p>
-            He has also participated as a resource speaker in
-            educational and civic-oriented activities, including
-            discussions on Comparative Politics, civic awareness,
-            legislative processes, and journalism. Through these
-            engagements, he has shared knowledge and experiences
-            with students and young individuals, particularly in
-            encouraging them to become more informed, expressive,
-            and socially aware members of their communities.
-          </p>
-
-          <p>
-            As the founder and publisher of <strong>artikulo ni gio</strong>,
-            he seeks to continue the experiences and interests he has
-            developed through writing, journalism, and civic engagement.
-            He envisions the publication as a space where ideas can be
-            presented, social issues can be examined, and different
-            perspectives can contribute to meaningful conversations.
-            For him, writing is not simply a personal pursuit but
-            also an opportunity to inform, encourage reflection,
-            and contribute to society in whatever meaningful way
-            one can.
-          </p>
-
         </div>
       </div>
 
-      <div class="profile-facts">
+      <div class="profile-highlights">
 
-        <h3>Professional and Academic Profile</h3>
+        <h3>Academic and Civic Involvement</h3>
 
         <ul>
-          <li>Graduate of Bachelor of Arts in Political Science.</li>
-          <li>Completed the Professional Teaching Certificate Program (PTCP).</li>
-          <li>Former Editor-in-Chief of the high school campus publication <strong><em>Ang Kabibe</em></strong>.</li>
-          <li>Former Editorial Head and staff writer of the university publication <strong><em>The Trinitas</em></strong>.</li>
-          <li>Experience in research writing, policy-making, and legislative document preparation.</li>
-          <li>Resource speaker in civic awareness, Comparative Politics, and journalism-related activities.</li>
-          <li>Founder and President of Young Intellectuals and Civic Advocate (YICA).</li>
-          <li>Founder and Publisher of artikulo ni gio.</li>
+          <li>Graduate of Bachelor of Arts in Political Science, Holy Trinity University.</li>
+          <li>Completed the Professional Teaching Certificate Program (PTCP), Holy Trinity University.</li>
+          <li>Former Editor-in-Chief of <strong><em>Ang Kabibe</em></strong>, Bahile National High School.</li>
+          <li>Former Editorial Head and staff writer of <strong><em>The Trinitas</em></strong>, Holy Trinity University.</li>
+          <li>Founder and President of Young Intellectuals and Civic Advocate (YICA), an online/digital organization.</li>
+          <li>Resource speaker in seminars, civic awareness sessions, and journalism workshops.</li>
+          <li>Experience in research writing, policy development, and legislative document preparation.</li>
         </ul>
 
       </div>
@@ -807,57 +880,73 @@
 
       <p class="section-description">
         Academic experiences that contributed to his understanding
-        of governance, society, education, and public affairs.
+        of society, governance, research, and education.
       </p>
 
-      <div class="article-content">
+      <div class="paragraph-stack">
 
-        <p>
-          Pelagio Y. Monares Jr. completed his Bachelor of Arts in
-          Political Science at <strong>Holy Trinity University</strong>.
-          His undergraduate education provided him with an academic
-          foundation in political institutions, governance, public
-          administration, political theories, public policy, and
-          the relationship between individuals, institutions, and society.
-        </p>
+        <div class="about-paragraph">
+          <p>
+            Pelagio Y. Monares Jr. completed his Bachelor of Arts in
+            Political Science at Holy Trinity University. His
+            undergraduate education provided him with an academic
+            foundation for examining political institutions, government
+            processes, public policies, and the relationship between
+            citizens and the state. It also strengthened his interest
+            in understanding how decisions, institutions, and public
+            participation influence communities and society.
+          </p>
+        </div>
 
-        <p>
-          Through his Political Science education, he developed an
-          interest in examining public issues, understanding government
-          processes, and analyzing the institutions responsible for
-          shaping public decisions. The discipline also exposed him
-          to discussions concerning citizenship, political participation,
-          accountability, leadership, and the responsibilities of
-          public institutions.
-        </p>
+        <div class="about-paragraph">
+          <p>
+            Through his Political Science education, he encountered
+            discussions involving political theories, governance,
+            comparative politics, public administration, and
+            contemporary social and political issues. These areas
+            encouraged him to look beyond surface-level explanations
+            and examine the different factors that shape public
+            concerns, institutional decisions, and political realities.
+          </p>
+        </div>
 
-        <p>
-          His academic experiences also strengthened his research and
-          writing abilities. Through academic requirements and research
-          activities, he became familiar with gathering information,
-          examining different perspectives, developing arguments,
-          organizing findings, and presenting discussions in a
-          structured and understandable manner.
-        </p>
+        <div class="about-paragraph">
+          <p>
+            His academic experiences also involved research and
+            analytical writing. Preparing academic papers and
+            examining various subjects helped develop his ability
+            to organize information, construct arguments, evaluate
+            available evidence, and communicate findings in a
+            structured manner. These experiences continue to influence
+            his approach to writing and the presentation of ideas.
+          </p>
+        </div>
 
-        <p>
-          In addition to his undergraduate degree, he completed the
-          <strong>Professional Teaching Certificate Program (PTCP)</strong>
-          at Holy Trinity University. This additional academic
-          undertaking provided him with further exposure to educational
-          principles, teaching methods, and the responsibilities
-          associated with the teaching profession.
-        </p>
+        <div class="about-paragraph">
+          <p>
+            In addition to his undergraduate degree, he completed
+            the Professional Teaching Certificate Program (PTCP)
+            at Holy Trinity University. The program provided another
+            avenue for exploring the field of education, particularly
+            the principles and responsibilities involved in teaching
+            and supporting the learning process. It further developed
+            his interest in sharing knowledge and contributing to
+            educational discussions.
+          </p>
+        </div>
 
-        <p>
-          His educational journey reflects an interest in continuous
-          learning and the connection between knowledge and public
-          service. By combining his background in Political Science
-          with professional teacher education, he continues to value
-          education as an important instrument for developing informed
-          individuals, strengthening communities, and encouraging
-          meaningful participation in society.
-        </p>
+        <div class="about-paragraph">
+          <p>
+            His academic journey reflects an interest in connecting
+            knowledge with practical experiences. The combination
+            of Political Science and professional teaching studies
+            has helped shape his appreciation for research, civic
+            awareness, public communication, and education. These
+            academic experiences serve as important foundations
+            for his continued involvement in writing and public
+            engagement.
+          </p>
+        </div>
 
       </div>
     </section>
@@ -869,557 +958,506 @@
       <h2 class="section-heading">Journalism Background</h2>
 
       <p class="section-description">
-        From campus journalism to university publication work,
-        his experiences have shaped his appreciation for the
-        responsibilities of a writer and campus journalist.
+        From high school campus journalism to university publication
+        work, his experiences have introduced him to different
+        dimensions of the written word.
       </p>
 
-      <div class="article-content">
+      <div class="paragraph-stack">
 
-        <p>
-          His involvement in journalism began during his high school
-          years at <strong>Bahile National High School</strong>, where
-          he became part of the campus publication known as
-          <strong><em>Ang Kabibe</em></strong>. His participation in
-          student journalism provided him with opportunities to
-          develop his writing abilities, understand the functions
-          of a campus publication, and participate in the process
-          of communicating information within the school community.
-        </p>
+        <div class="about-paragraph">
+          <p>
+            His involvement in journalism began during his high school
+            years at Bahile National High School, where he became part
+            of the campus publication, <strong><em>Ang Kabibe</em></strong>.
+            He eventually served as its Editor-in-Chief, taking part
+            in the responsibilities of guiding a student publication
+            and contributing to its journalistic work. This experience
+            became an important part of his early development as a writer.
+          </p>
+        </div>
 
-        <p>
-          During his high school years, he served as the
-          <strong>Editor-in-Chief</strong> of
-          <strong><em>Ang Kabibe</em></strong>. This position allowed
-          him to experience the responsibilities associated with
-          publication leadership, coordination of written content,
-          and the preparation of materials for publication. It also
-          introduced him to the importance of organization,
-          collaboration, and responsible editorial judgment.
-        </p>
+        <div class="about-paragraph">
+          <p>
+            Serving as Editor-in-Chief introduced him to the
+            responsibilities involved in student publication work.
+            It provided opportunities to engage with the writing
+            process, coordinate publication-related tasks, and
+            appreciate the importance of accuracy, organization,
+            and responsible communication. It also allowed him
+            to experience journalism beyond the act of writing
+            individual articles.
+          </p>
+        </div>
 
-        <p>
-          His journalism involvement continued during his college
-          years at Holy Trinity University through the university
-          publication, <strong><em>The Trinitas</em></strong>.
-          He became involved in several writing assignments and
-          editorial functions, contributing to different forms
-          of campus journalism and communication.
-        </p>
+        <div class="about-paragraph">
+          <p>
+            His journalism involvement continued in college at
+            Holy Trinity University through the university publication,
+            <strong><em>The Trinitas</em></strong>. There, he took on
+            different writing assignments and contributed to various
+            publication sections. His involvement exposed him to
+            multiple journalistic forms and gave him opportunities
+            to explore different approaches to presenting information,
+            arguments, experiences, and ideas.
+          </p>
+        </div>
 
-        <p>
-          Within <strong><em>The Trinitas</em></strong>, he served
-          in different capacities, including News Writer, Editorial
-          Writer, Opinion Writer, Literary Writer, and Development
-          Communication Writer. He also became an
-          <strong>Editorial Head</strong>, giving him further
-          experience in the editorial side of student publication
-          work and the development of written materials.
-        </p>
+        <div class="about-paragraph">
+          <p>
+            At <strong><em>The Trinitas</em></strong>, he served in
+            several capacities, including News Writer, Editorial
+            Writer, Opinion Writer, Literary Writer, and Development
+            Communication Writer. He also served as Editorial Head.
+            These roles allowed him to become familiar with the
+            different purposes and responsibilities of journalistic
+            writing, from reporting developments to examining issues
+            and communicating perspectives.
+          </p>
+        </div>
 
-        <p>
-          His experiences in both high school and university
-          publications helped him appreciate journalism as a
-          responsibility that goes beyond writing. He recognizes
-          the importance of accuracy, fairness, clarity, proper
-          attribution, and sensitivity to the people and issues
-          being discussed. These experiences continue to influence
-          his approach to writing and his vision for
-          <strong>artikulo ni gio</strong>.
-        </p>
+        <div class="about-paragraph">
+          <p>
+            His experiences in both <strong><em>Ang Kabibe</em></strong>
+            and <strong><em>The Trinitas</em></strong> contributed to
+            his appreciation of campus journalism as a space for
+            learning, expression, and public awareness. They also
+            strengthened his interest in continuing to write even
+            beyond his years as a student journalist. The establishment
+            of <strong>artikulo ni gio</strong> is one way of carrying
+            that experience forward.
+          </p>
+        </div>
 
       </div>
     </section>
 
     <!-- WRITING EXPERIENCE -->
 
-    <section class="section" id="writing">
+    <section class="section" id="writing-experience">
 
       <h2 class="section-heading">Writing Experience</h2>
 
       <p class="section-description">
-        Exploring different forms of writing, academic inquiry,
-        policy discussions, and communication.
+        An overview of his experience in journalism, academic writing,
+        research, policy-related documents, and public communication.
       </p>
 
-      <div class="article-content">
+      <div class="paragraph-stack">
 
-        <p>
-          His writing experience covers several forms of journalistic
-          and academic expression. Through his involvement in campus
-          publications, he has worked with news writing, editorial
-          writing, opinion writing, literary writing, and development
-          communication. Each form has provided him with a different
-          way of presenting information, expressing perspectives,
-          and communicating ideas to readers.
-        </p>
+        <div class="about-paragraph">
+          <p>
+            His writing experience covers several forms of journalistic
+            expression, including news, editorial, opinion, literary,
+            and development communication writing. Working across these
+            forms has helped him recognize that every type of writing
+            has its own purpose, audience, and approach. Whether
+            communicating an event, presenting an argument, or
+            expressing a creative idea, he values clarity and
+            meaningful content.
+          </p>
+        </div>
 
-        <p>
-          In news writing, he became familiar with presenting
-          information in a clear and organized manner. His experience
-          in opinion and editorial writing also allowed him to
-          examine issues, develop arguments, and communicate
-          perspectives concerning matters that deserve public
-          attention. Meanwhile, literary and development communication
-          writing provided opportunities to explore creative
-          expression and the use of writing in communicating
-          experiences and social concerns.
-        </p>
+        <div class="about-paragraph">
+          <p>
+            His academic background has also provided opportunities
+            to engage in research writing and analytical discussions.
+            These experiences involve examining subjects, organizing
+            information, developing arguments, and presenting ideas
+            through structured written works. His interest in
+            Political Science has particularly encouraged him to
+            engage with governance, institutions, public policies,
+            and issues affecting communities.
+          </p>
+        </div>
 
-        <p>
-          His academic writing experience includes research-based
-          discussions and the preparation of written works that
-          require the examination of information, organization
-          of ideas, and development of arguments. His background
-          in Political Science has also exposed him to policy
-          discussions and the processes involved in preparing
-          legislative documents such as bills, resolutions,
-          and ordinances.
-        </p>
+        <div class="about-paragraph">
+          <p>
+            He has also gained experience in policy-related work and
+            the preparation of legislative documents, including bills,
+            resolutions, and ordinances. Such experiences have exposed
+            him to the importance of identifying concerns, developing
+            proposed measures, organizing provisions, and communicating
+            recommendations through formal documents. They have
+            reinforced his appreciation for writing as a tool that
+            can contribute to public discussion and institutional work.
+          </p>
+        </div>
 
-        <p>
-          Beyond written outputs, he has also shared his knowledge
-          through speaking engagements and learning activities.
-          His participation as a resource speaker in civic awareness
-          sessions, academic discussions, and journalism workshops
-          reflects his interest in communicating knowledge and
-          encouraging others to develop their own skills in writing,
-          research, and civic participation.
-        </p>
+        <div class="about-paragraph">
+          <p>
+            Beyond written publications and academic requirements,
+            he has participated as a resource speaker in seminars,
+            learning sessions, and journalism workshops. These
+            engagements have allowed him to share discussions on
+            civic awareness, comparative politics, legislative
+            documents, and journalistic writing. They also reflect
+            his interest in communicating knowledge and encouraging
+            others to become more informed and engaged.
+          </p>
+        </div>
 
-        <p>
-          These experiences have reinforced his belief that writing
-          should be purposeful and accessible. Whether the subject
-          involves public affairs, social issues, education,
-          literature, or personal experiences, he values the
-          responsibility of presenting ideas with clarity,
-          consideration, and respect for readers. He continues
-          to regard writing as a means of learning, communicating,
-          and contributing to meaningful discussions.
-        </p>
+        <div class="about-paragraph">
+          <p>
+            Across these experiences, he considers writing a continuing
+            process of learning and development. Each article, paper,
+            discussion, and writing assignment offers an opportunity
+            to improve how information is presented and how ideas
+            are communicated. Rather than limiting writing to a
+            particular academic or professional setting, he views
+            it as a practice that can remain relevant in different
+            aspects of life and public engagement.
+          </p>
+        </div>
 
       </div>
     </section>
 
     <!-- EDITORIAL PHILOSOPHY -->
 
-    <section class="section" id="philosophy">
+    <section class="section" id="editorial-philosophy">
 
       <h2 class="section-heading">Editorial Philosophy</h2>
 
       <p class="section-description">
-        The principles that guide his perspective on writing,
-        learning, public discourse, and the responsibility
-        of communicating ideas.
+        The personal belief that guides his approach to writing,
+        understanding people, and communicating ideas.
       </p>
 
       <div class="philosophy-quote">
 
+        <span class="quote-mark">“</span>
+
         <blockquote>
-          "Write not merely to be heard, but to help others see.
-          Let every word carry purpose, every idea invite reflection,
-          and every perspective contribute to understanding."
+          Every experience carries a lesson, every voice deserves
+          to be heard, and every word has the power to make
+          someone see the world differently.
         </blockquote>
 
-        <div class="quote-label">
-          THE EDITORIAL PHILOSOPHY OF PELAGIO Y. MONARES JR.
+        <p class="quote-credit">
+          — PELAGIO Y. MONARES JR.
+        </p>
+
+      </div>
+
+      <div class="paragraph-stack">
+
+        <div class="about-paragraph">
+          <p>
+            This philosophy reflects his belief that experiences
+            are valuable sources of learning. Every encounter,
+            challenge, success, and failure can offer lessons
+            that contribute to personal growth and a deeper
+            understanding of the world. For him, writing is one
+            way of reflecting on these experiences and turning
+            observations into ideas that others may also consider.
+          </p>
+        </div>
+
+        <div class="about-paragraph">
+          <p>
+            He also believes that people have different experiences
+            and perspectives that deserve thoughtful consideration.
+            Listening to different voices does not necessarily mean
+            agreeing with every opinion. Rather, it means recognizing
+            that understanding an issue requires openness, careful
+            examination, and a willingness to consider information
+            beyond one's own point of view.
+          </p>
+        </div>
+
+        <div class="about-paragraph">
+          <p>
+            In journalism and public communication, this belief
+            translates into the importance of responsible writing.
+            Words can inform, clarify, question, and encourage
+            discussion, but they can also mislead when used without
+            sufficient care. Therefore, he values accuracy, context,
+            fairness, proper attribution, and the responsibility
+            that comes with presenting information to readers.
+          </p>
+        </div>
+
+        <div class="about-paragraph">
+          <p>
+            He recognizes that writing does not always have to
+            provide immediate solutions to every problem. Sometimes,
+            a well-presented article can help readers recognize
+            an overlooked concern, understand a different experience,
+            or reconsider an assumption. Even a small contribution
+            to someone's awareness can become a meaningful result
+            of thoughtful communication.
+          </p>
+        </div>
+
+        <div class="about-paragraph">
+          <p>
+            Ultimately, his editorial philosophy is grounded in
+            the belief that writing should have purpose beyond
+            simply producing content. It should encourage learning,
+            promote understanding, and create opportunities for
+            meaningful conversations. Through this principle,
+            he hopes to approach every written work with sincerity,
+            responsibility, and respect for the people and realities
+            being discussed.
+          </p>
         </div>
 
       </div>
-
-      <div class="article-content">
-
-        <p>
-          For Pelagio, writing should serve a purpose beyond the
-          simple act of expressing thoughts. Words have the ability
-          to introduce ideas, explain complex matters, challenge
-          assumptions, and encourage readers to look at situations
-          from different perspectives. He believes that a writer
-          should be mindful of the influence that written content
-          may have on the people who encounter it.
-        </p>
-
-        <p>
-          He also believes that writing should help people see
-          what they may have overlooked. A meaningful article
-          does not always have to provide every answer. Sometimes,
-          its value lies in raising important questions, presenting
-          overlooked realities, or encouraging readers to examine
-          an issue more carefully. For him, the ability to make
-          readers think is an important contribution of writing.
-        </p>
-
-        <p>
-          Another principle that guides his philosophy is the
-          importance of responsibility. Freedom of expression
-          comes with the responsibility to consider accuracy,
-          fairness, context, and the possible consequences of
-          communicating information. He values the distinction
-          between presenting a perspective and deliberately
-          misleading an audience. Strong opinions should be
-          supported by thoughtful reasoning, and claims should
-          be treated with appropriate care.
-        </p>
-
-        <p>
-          He recognizes that people come from different
-          experiences and hold different views. Because of this,
-          he believes that writing should create opportunities
-          for understanding rather than simply deepen divisions.
-          Disagreement is part of meaningful discussion, but
-          it should be approached with reason, respect, and
-          an openness to consider information beyond one's
-          existing beliefs.
-        </p>
-
-        <p>
-          Ultimately, his editorial philosophy is rooted in
-          the belief that every word should have a reason
-          for being written. He does not measure the value
-          of writing solely through popularity or recognition,
-          but also through its ability to inform, encourage
-          reflection, and contribute something meaningful.
-          Through <strong>artikulo ni gio</strong>, he hopes
-          to practice this philosophy by giving ideas a
-          responsible space and allowing writing to become
-          a bridge between information, understanding,
-          and meaningful action.
-        </p>
-
-      </div>
-
     </section>
 
-    <!-- PURPOSE OF THE PUBLICATION -->
+    <!-- SPEAKING ENGAGEMENTS AND WORKSHOPS -->
 
-    <section class="section" id="purpose">
+    <section class="section" id="speaking-engagements">
 
-      <h2 class="section-heading">Purpose of Establishing the Publication</h2>
+      <h2 class="section-heading">Speaking Engagements and Workshops</h2>
 
       <p class="section-description">
-        Continuing a journey in writing while creating opportunities
-        for informed discussion, social awareness, and meaningful
-        public engagement.
+        Selected engagements where he shared discussions on
+        political awareness, civic participation, governance,
+        and journalistic writing.
       </p>
 
-      <div class="article-content">
+      <div class="engagement-grid">
 
-        <p>
-          The establishment of <strong>artikulo ni gio</strong>
-          is rooted in the desire to continue the experiences,
-          interests, and passion for writing developed throughout
-          his academic and journalism journey. Having been involved
-          in campus publications and different forms of written
-          expression, he wanted to create a platform where these
-          experiences could continue beyond the traditional
-          school publication setting. Rather than allowing the
-          journey to end with previous writing opportunities,
-          he chose to establish an independent space where
-          writing could remain an active and meaningful pursuit.
-        </p>
+        <div class="engagement-card">
 
-        <p>
-          Another important purpose of the publication is to
-          contribute to the development of readers' awareness
-          and understanding. Through articles, commentaries,
-          academic discussions, and other written works, the
-          platform seeks to encourage readers to examine issues
-          beyond their surface-level presentation. It aims to
-          provide information, introduce different perspectives,
-          and invite readers to reflect on matters that affect
-          individuals, communities, and society.
-        </p>
+          <img src="projectpolis.jpg"
+            alt="Certificate of appreciation for the Project Polis webinar">
 
-        <p>
-          The publication also intends to provide a space for
-          discussions about social and public issues. Topics
-          involving governance, education, public policy,
-          citizenship, culture, current events, and other
-          relevant concerns deserve thoughtful examination.
-          By presenting these subjects through responsible
-          writing, the platform hopes to contribute to
-          conversations that promote awareness, critical
-          thinking, and a better understanding of the
-          realities surrounding society.
-        </p>
+          <div class="engagement-info">
 
-        <p>
-          Beyond discussing problems, the publication also
-          recognizes the importance of exploring possible
-          recommendations and constructive responses. Not
-          every written work will immediately create change,
-          and the platform does not claim to have all the
-          answers to complex social concerns. However, it
-          believes that even small contributions matter.
-          Presenting possible solutions, suggesting improvements,
-          and encouraging informed participation can become
-          meaningful starting points for further discussion
-          and action.
-        </p>
+            <h3>Project Polis</h3>
 
-        <p>
-          Finally, <strong>artikulo ni gio</strong> aims to
-          become a platform where other writers, particularly
-          young individuals, can share their ideas and
-          experiences. By welcoming contributions from
-          different voices, the publication hopes to encourage
-          a culture of responsible expression and intellectual
-          participation. Its purpose is not only to continue
-          one person's writing journey, but also to provide
-          opportunities for others to be heard, understood,
-          and appreciated through their work.
-        </p>
+            <p>
+              A webinar project conducted by The Hidden Chamber,
+              where he participated as a resource speaker.
+              His engagement focused on Comparative Politics,
+              providing an opportunity to discuss political
+              systems and the comparative examination of
+              political institutions and experiences.
+            </p>
+
+            <p class="engagement-topic">
+              Topic: Comparative Politics
+            </p>
+
+          </div>
+        </div>
+
+        <div class="engagement-card">
+
+          <img src="pasibangay.jpeg"
+            alt="Speaking engagement at Project Pasibangay">
+
+          <div class="engagement-info">
+
+            <h3>Project Pasibangay</h3>
+
+            <p>
+              Conducted by the Cluster 9 Student Organization
+              in Political Science at Macarascas National High
+              School, this engagement involved a discussion
+              on resolutions, ordinances, and by-laws.
+              The session covered their meanings, purposes,
+              and basic processes involved in preparing them.
+            </p>
+
+            <p class="engagement-topic">
+              Topic: Resolutions, Ordinances, and By-laws
+            </p>
+
+          </div>
+        </div>
+
+        <div class="engagement-card workshop-card">
+
+          <img src="workshop.jpg"
+            alt="Journalism workshop with Junior Trinitas and Dyaryo Veritas">
+
+          <div class="engagement-info">
+
+            <h3>Journalism Workshop: Junior Trinitas and Dyaryo Veritas</h3>
+
+            <p>
+              He also participated as a resource speaker in a
+              journalism workshop involving Junior Trinitas
+              and Dyaryo Veritas, publications under the
+              Integrated Basic Education Department (IBED)
+              of Holy Trinity University.
+            </p>
+
+            <p>
+              The workshop focused on column writing, introducing
+              participants to the nature of a column article
+              and the ways writers can develop and communicate
+              ideas through this journalistic form.
+            </p>
+
+            <p class="engagement-topic">
+              Topic: How to Write a Column Article
+            </p>
+
+          </div>
+        </div>
 
       </div>
-
     </section>
 
     <!-- YICA -->
 
     <section class="section" id="yica">
 
-      <h2 class="section-heading">Civic Engagement and Leadership</h2>
+      <h2 class="section-heading">Civic and Organizational Involvement</h2>
 
       <p class="section-description">
-        His involvement in youth-oriented initiatives and
-        digital civic engagement.
+        Beyond publication work, he is also involved in an
+        online initiative that brings together young individuals
+        interested in intellectual engagement and civic advocacy.
       </p>
 
-      <div class="organization-card">
+      <div class="yica-content">
 
-        <div>
+        <div class="yica-pubmat-frame">
+
+          <img class="yica-pubmat" src="pubmat.png"
+            alt="Young Intellectuals and Civic Advocate founder and president publication material">
+
+        </div>
+
+        <div class="yica-text">
 
           <h3>Young Intellectuals and Civic Advocate (YICA)</h3>
 
-          <div class="organization-role">
+          <p class="yica-position">
             FOUNDER AND PRESIDENT
-          </div>
+          </p>
 
           <p>
-            Apart from his work in writing and publication,
-            Pelagio Y. Monares Jr. is also the Founder and
-            President of <strong>Young Intellectuals and Civic
-            Advocate (YICA)</strong>, an online and digital
-            organization established to encourage intellectual
-            engagement, civic awareness, and meaningful
-            participation among young individuals.
+            Pelagio Y. Monares Jr. is the Founder and President
+            of Young Intellectuals and Civic Advocate (YICA),
+            an online and digital organization. His involvement
+            in the initiative reflects his interest in encouraging
+            intellectual engagement and civic awareness among
+            individuals who wish to participate in discussions
+            about society and public concerns.
           </p>
 
-          <p style="margin-top:15px;">
-            Through its digital nature, YICA provides an
-            organizational space for discussions, information
-            sharing, and initiatives that promote awareness
-            of civic and social concerns. His involvement
-            in the organization reflects his continuing
-            interest in youth participation, informed
-            citizenship, and the role of young people
-            in contributing to their communities.
-          </p>
-
-          <p style="margin-top:15px;">
-            His leadership in YICA is another expression
-            of his belief that learning and civic engagement
-            should extend beyond academic settings and
-            traditional institutions.
+          <p>
+            Through this initiative, he takes part in developing
+            a digital space centered on intellectual exchange
+            and civic advocacy. This involvement complements
+            his interests in Political Science, writing,
+            communication, and public participation.
           </p>
 
         </div>
-
-        <div>
-          <img class="organization-image"
-            src="pubmat.png"
-            alt="YICA organizational publication material featuring its founder and president">
-        </div>
-
       </div>
-
     </section>
 
-    <!-- SPEAKING ENGAGEMENTS -->
+    <!-- PURPOSE OF ESTABLISHING THE PUBLICATION -->
 
-    <section class="section" id="speaking">
+    <section class="section" id="purpose">
 
-      <h2 class="section-heading">Speaking Engagements and Workshops</h2>
-
-      <p class="section-description">
-        Selected experiences as a resource speaker and workshop
-        facilitator in academic, civic, and journalism-related activities.
-      </p>
-
-      <div class="experience-grid">
-
-        <!-- PROJECT POLIS -->
-
-        <article class="experience-card">
-
-          <img src="projectpolis.jpg"
-            alt="Certificate of Appreciation for the Project Polis webinar">
-
-          <div class="experience-content">
-
-            <span class="experience-tag">RESOURCE SPEAKER</span>
-
-            <h3>Project Polis</h3>
-
-            <p>
-              Pelagio participated as a resource speaker in
-              <strong>Project Polis</strong>, a project conducted
-              by <strong>The Hidden Chamber</strong>. His discussion
-              focused on <strong>Comparative Politics</strong>,
-              providing an opportunity to share insights about
-              political systems and the comparative study of
-              political institutions and processes.
-            </p>
-
-            <p>
-              This engagement reflects his interest in Political
-              Science education and in making political concepts
-              more accessible through academic discussions.
-            </p>
-
-          </div>
-        </article>
-
-        <!-- PROJECT PASIBANGAY -->
-
-        <article class="experience-card">
-
-          <img src="pasibangay.jpeg"
-            alt="Speaking engagement during Project Pasibangay at Macarascas National High School">
-
-          <div class="experience-content">
-
-            <span class="experience-tag">RESOURCE SPEAKER</span>
-
-            <h3>Project Pasibangay</h3>
-
-            <p>
-              He served as a resource speaker during
-              <strong>Project Pasibangay</strong>, conducted by
-              the <strong>Cluster 9 Student Organization in
-              Political Science</strong> at
-              <strong>Macarascas National High School</strong>.
-            </p>
-
-            <p>
-              His topic covered <strong>Resolutions, Ordinances,
-              and By-laws</strong>, where he discussed their
-              meanings, purposes, distinctions, and the processes
-              involved in preparing these documents. The session
-              aimed to help participants understand how these
-              instruments are used in organizational and
-              governance settings.
-            </p>
-
-          </div>
-        </article>
-
-        <!-- JOURNALISM WORKSHOP -->
-
-        <article class="experience-card">
-
-          <img src="workshop.jpg"
-            alt="Journalism workshop for Junior Trinitas and Dyaryo Veritas">
-
-          <div class="experience-content">
-
-            <span class="experience-tag">JOURNALISM WORKSHOP</span>
-
-            <h3>Junior Trinitas and Dyaryo Veritas</h3>
-
-            <p>
-              He also participated as a speaker in a journalism
-              workshop for <strong>Junior Trinitas and Dyaryo
-              Veritas</strong>, the publications of the
-              <strong>Integrated Basic Education Department (IBED)
-              of Holy Trinity University</strong>.
-            </p>
-
-            <p>
-              His discussion focused on <strong>how to write
-              a column article</strong>, introducing participants
-              to the nature of column writing and the importance
-              of developing ideas, presenting perspectives,
-              and communicating arguments effectively through
-              the written word.
-            </p>
-
-          </div>
-        </article>
-
-      </div>
-
-    </section>
-
-    <!-- EDITORIAL VALUES -->
-
-    <section class="section" id="values">
-
-      <h2 class="section-heading">Principles and Commitments</h2>
+      <h2 class="section-heading">Purpose of Establishing the Publication</h2>
 
       <p class="section-description">
-        The values that inform his approach to writing,
-        publication, and public engagement.
+        Why artikulo ni gio was established and what it hopes
+        to contribute through writing and public discussion.
       </p>
 
-      <div class="values-grid">
+      <div class="paragraph-stack">
 
-        <div class="value-card">
-          <h3>Accuracy and Responsibility</h3>
+        <div class="about-paragraph">
           <p>
-            Information should be handled carefully, claims
-            should be examined, and sources should be
-            acknowledged appropriately.
+            The establishment of <strong>artikulo ni gio</strong>
+            comes from a desire to continue the experiences and
+            interests developed through years of involvement
+            in campus journalism, academic writing, research,
+            and public communication. Having experienced different
+            forms of writing in both high school and college,
+            he wanted to create a space where those experiences
+            could continue beyond the traditional setting of
+            student publications. The platform is a continuation
+            of a journey that remains meaningful to him.
           </p>
         </div>
 
-        <div class="value-card">
-          <h3>Critical Thinking</h3>
+        <div class="about-paragraph">
           <p>
-            Readers should be encouraged to examine issues,
-            question assumptions, and consider different
-            perspectives before reaching conclusions.
+            Another purpose of the publication is to contribute
+            to the readers' awareness and understanding through
+            writing. Articles and written discussions can help
+            present information, explain complicated subjects,
+            introduce different perspectives, and encourage
+            readers to examine issues more carefully. Through
+            meaningful and responsible content, the publication
+            hopes to encourage readers not only to receive
+            information but also to think, reflect, and ask
+            relevant questions.
           </p>
         </div>
 
-        <div class="value-card">
-          <h3>Freedom of Expression</h3>
+        <div class="about-paragraph">
           <p>
-            Meaningful expression deserves space, provided
-            that it is exercised with respect for others
-            and responsibility toward the public.
+            The publication also aims to provide space for
+            discussions about social issues and matters that
+            affect individuals and communities. These may
+            include concerns involving governance, education,
+            public policy, civic participation, culture,
+            current events, and other subjects worthy of
+            public attention. By exploring such topics through
+            different forms of writing, the platform hopes
+            to contribute to conversations that may otherwise
+            receive limited attention.
           </p>
         </div>
 
-        <div class="value-card">
-          <h3>Constructive Engagement</h3>
+        <div class="about-paragraph">
           <p>
-            Discussions should not end with identifying
-            problems. They should also explore possible
-            recommendations and constructive responses.
+            More than simply identifying problems, the platform
+            also values the importance of presenting possible
+            recommendations and constructive perspectives.
+            Not every article will be able to offer complete
+            solutions to complex social concerns, but even
+            a small recommendation, a well-explained argument,
+            or a thoughtful observation can contribute to
+            a better understanding of an issue. The intention
+            is to make writing a meaningful part of discussing
+            possible ways forward.
           </p>
         </div>
 
-        <div class="value-card">
-          <h3>Respect for Perspectives</h3>
+        <div class="about-paragraph">
           <p>
-            Different experiences and viewpoints deserve
-            thoughtful consideration, even when they
-            do not necessarily agree.
-          </p>
-        </div>
-
-        <div class="value-card">
-          <h3>Continuous Learning</h3>
-          <p>
-            Writing and education are ongoing processes.
-            Every experience and discussion can become
-            an opportunity to learn and improve.
+            Finally, <strong>artikulo ni gio</strong> seeks
+            to become a space where both the founder and
+            contributing writers can continue learning and
+            sharing ideas. It welcomes different forms of
+            expression while recognizing the importance of
+            accuracy, responsibility, and respect for readers.
+            Ultimately, the publication was established with
+            the belief that writing can help inform minds,
+            encourage reflection, and contribute, even in
+            small ways, to a more aware and engaged society.
           </p>
         </div>
 
       </div>
 
+      <div class="purpose-note">
+
+        <h3>Writing with Purpose</h3>
+
+        <p>
+          The goal is not simply to publish more words, but to
+          make those words meaningful. Through every article,
+          discussion, and contribution, artikulo ni gio hopes
+          to encourage awareness, thoughtful conversations,
+          and a continuing appreciation for the power of writing.
+        </p>
+
+      </div>
     </section>
 
   </main>
@@ -1458,7 +1496,7 @@
     const menuButton = document.getElementById("menuButton");
     const menuPanel = document.getElementById("menuPanel");
 
-    menuButton.addEventListener("click", function() {
+    menuButton.addEventListener("click", function () {
 
       const isOpen = menuPanel.classList.toggle("open");
 
