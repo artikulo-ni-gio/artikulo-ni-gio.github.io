@@ -31,23 +31,26 @@
 
     html {
       scroll-behavior: smooth;
+      scroll-padding-top: 100px;
     }
 
     body {
       font-family: "Century Gothic", CenturyGothic, AppleGothic, sans-serif;
       color: var(--charcoal);
       background: var(--ivory);
-      line-height: 1.75;
       font-size: 17px;
+      line-height: 1.8;
       min-height: 100vh;
-      position: relative;
     }
 
     body::before {
       content: "";
       position: fixed;
       inset: 0;
-      background: url("watermark.png") center / cover no-repeat;
+      background-image: url("watermark.png");
+      background-position: center;
+      background-size: cover;
+      background-repeat: no-repeat;
       opacity: 0.10;
       pointer-events: none;
       z-index: -1;
@@ -56,7 +59,7 @@
     h1, h2, h3, h4, .brand-name {
       font-family: "League Spartan", sans-serif;
       font-weight: 700;
-      line-height: 1.15;
+      line-height: 1.2;
     }
 
     a {
@@ -74,15 +77,15 @@
       position: sticky;
       top: 0;
       z-index: 1000;
-      background: rgba(245, 241, 232, 0.98);
+      background: rgba(245,241,232,0.98);
       border-bottom: 3px solid var(--gold);
-      box-shadow: 0 3px 15px rgba(20, 43, 74, 0.08);
+      box-shadow: 0 3px 15px rgba(20,43,74,0.08);
     }
 
     .header-inner {
       max-width: 1200px;
       margin: auto;
-      padding: 12px 24px;
+      padding: 12px 25px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -90,16 +93,14 @@
 
     .logo {
       width: 190px;
-      max-height: 76px;
+      max-height: 75px;
       object-fit: contain;
       display: block;
     }
 
-    /* THREE-LINE HAMBURGER */
-
     .menu-button {
       width: 50px;
-      height: 47px;
+      height: 48px;
       border: 1px solid var(--navy);
       border-radius: 5px;
       background: var(--navy);
@@ -135,7 +136,7 @@
     .menu-panel {
       display: none;
       background: var(--navy);
-      padding: 18px 24px 24px;
+      padding: 18px 24px 25px;
       border-top: 1px solid rgba(197,166,106,0.5);
     }
 
@@ -153,7 +154,7 @@
 
     .menu-links a {
       color: var(--ivory);
-      padding: 15px 12px;
+      padding: 14px;
       font-size: 14px;
       font-weight: bold;
       letter-spacing: 0.4px;
@@ -169,7 +170,7 @@
     /* BANNER */
 
     .hero {
-      max-width: 1200px;
+      max-width: 1250px;
       margin: 28px auto 0;
       padding: 0 22px;
     }
@@ -184,29 +185,29 @@
 
     .publication-label {
       text-align: center;
-      margin: 17px 0 10px;
+      margin: 18px 0 20px;
       color: var(--navy);
       font-size: 12px;
       font-weight: bold;
       letter-spacing: 3px;
     }
 
-    /* WELCOME */
+    /* INTRODUCTION */
 
-    .welcome {
+    .intro {
+      text-align: center;
       max-width: 850px;
       margin: auto;
-      text-align: center;
-      padding: 35px 22px 45px;
+      padding: 25px 25px 45px;
     }
 
-    .welcome h1 {
+    .intro h1 {
+      font-size: clamp(35px, 5vw, 54px);
       color: var(--navy);
-      font-size: clamp(36px, 6vw, 58px);
-      margin-bottom: 18px;
+      margin-bottom: 15px;
     }
 
-    .welcome p {
+    .intro p {
       font-size: 18px;
       color: var(--slate);
       line-height: 1.8;
@@ -216,7 +217,7 @@
       width: 90px;
       height: 3px;
       background: var(--gold);
-      margin: 20px auto;
+      margin: 22px auto;
     }
 
     /* MAIN CONTENT */
@@ -224,17 +225,17 @@
     main {
       max-width: 1100px;
       margin: auto;
-      padding: 0 24px 60px;
+      padding: 0 25px 65px;
     }
 
     .section {
-      padding: 45px 0;
+      padding: 48px 0;
       border-top: 1px solid var(--line);
     }
 
     .section-heading {
       color: var(--navy);
-      font-size: clamp(28px, 4vw, 37px);
+      font-size: clamp(29px, 4vw, 38px);
       margin-bottom: 12px;
       text-transform: uppercase;
     }
@@ -242,17 +243,58 @@
     .section-description {
       color: var(--slate);
       font-size: 16px;
-      line-height: 1.8;
       margin-bottom: 25px;
-      max-width: 800px;
+      max-width: 850px;
+      line-height: 1.8;
     }
 
-    /* ARTICLE AND CONTRIBUTOR CARDS */
+    /* WELCOME MESSAGE */
+
+    .welcome-content {
+      background: rgba(255,255,255,0.78);
+      border-left: 5px solid var(--gold);
+      padding: 30px 35px;
+      margin-top: 22px;
+    }
+
+    .welcome-content p {
+      font-size: 17px;
+      line-height: 1.95;
+      margin-bottom: 20px;
+      text-align: justify;
+    }
+
+    .welcome-content p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* ABOUT THE PUBLICATION */
+
+    .about-content {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .about-paragraph {
+      padding: 22px 25px;
+      background: rgba(255,255,255,0.78);
+      border-bottom: 2px solid var(--gold);
+    }
+
+    .about-paragraph p {
+      font-size: 17px;
+      line-height: 1.95;
+      text-align: justify;
+    }
+
+    /* FEATURED AND LATEST CONTENT */
 
     .content-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 18px;
+      margin-top: 25px;
     }
 
     .content-card {
@@ -260,7 +302,7 @@
       border: 1px solid var(--line);
       border-top: 4px solid var(--gold);
       padding: 23px;
-      min-height: 175px;
+      min-height: 190px;
       transition: 0.2s;
     }
 
@@ -276,9 +318,20 @@
     }
 
     .content-card p {
+      font-size: 15px;
       color: var(--slate);
-      font-size: 16px;
-      line-height: 1.7;
+      line-height: 1.8;
+    }
+
+    .content-tag {
+      display: inline-block;
+      background: var(--navy);
+      color: var(--ivory);
+      padding: 5px 10px;
+      font-size: 11px;
+      font-weight: bold;
+      letter-spacing: 0.5px;
+      margin-bottom: 13px;
     }
 
     .empty-message {
@@ -286,72 +339,99 @@
       border: 1px dashed var(--gold);
       text-align: center;
       color: var(--slate);
-      font-size: 16px;
-      background: rgba(255,255,255,0.7);
+      font-size: 15px;
+      line-height: 1.8;
+      background: rgba(255,255,255,0.65);
       grid-column: 1 / -1;
     }
 
-    .card-label {
-      display: inline-block;
-      color: var(--gold);
-      background: var(--navy);
-      font-size: 11px;
-      font-weight: bold;
-      letter-spacing: 1px;
-      padding: 5px 10px;
-      margin-bottom: 13px;
+    /* CONTRIBUTORS */
+
+    .contributor-card {
+      text-align: center;
+      background: rgba(255,255,255,0.85);
+      padding: 28px 20px;
+      border: 1px solid var(--line);
+      border-bottom: 4px solid var(--gold);
     }
 
-    /* ANNOUNCEMENT */
+    .contributor-icon {
+      width: 75px;
+      height: 75px;
+      margin: 0 auto 15px;
+      border-radius: 50%;
+      background: var(--navy);
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 29px;
+      font-weight: bold;
+      font-family: "League Spartan", sans-serif;
+    }
+
+    .contributor-card h3 {
+      color: var(--navy);
+      font-size: 21px;
+      margin-bottom: 8px;
+    }
+
+    .contributor-card p {
+      font-size: 14px;
+      color: var(--slate);
+    }
+
+    /* ANNOUNCEMENTS */
 
     .announcement {
       background: var(--navy);
       color: var(--ivory);
       padding: 30px;
-      border-left: 5px solid var(--gold);
+      border-left: 6px solid var(--gold);
+      margin-top: 20px;
     }
 
     .announcement h3 {
       color: var(--gold);
-      font-size: 25px;
+      font-size: 24px;
       margin-bottom: 12px;
     }
 
     .announcement p {
       font-size: 16px;
-      line-height: 1.8;
+      line-height: 1.9;
     }
 
-    /* QUICK CATEGORY LINKS */
+    /* QUICK LINKS */
 
-    .category-grid {
+    .quick-links {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 13px;
+      margin-top: 22px;
     }
 
-    .category-item {
-      display: block;
+    .quick-link {
       background: var(--navy);
       color: var(--ivory);
-      padding: 19px;
+      padding: 20px;
       border-bottom: 4px solid var(--gold);
-      font-size: 16px;
+      font-size: 15px;
       font-weight: bold;
       transition: 0.2s;
     }
 
-    .category-item span {
-      display: block;
-      color: #D9C69E;
-      font-size: 13px;
-      font-weight: normal;
-      margin-top: 6px;
+    .quick-link:hover {
+      background: #203D60;
+      transform: translateY(-3px);
     }
 
-    .category-item:hover {
-      background: #203D61;
-      transform: translateY(-3px);
+    .quick-link span {
+      display: block;
+      color: var(--gold);
+      font-size: 13px;
+      font-weight: normal;
+      margin-top: 5px;
     }
 
     /* FOOTER */
@@ -366,26 +446,27 @@
 
     .footer-title {
       font-size: 29px;
-      margin-bottom: 7px;
+      margin-bottom: 5px;
     }
 
     .footer-subtitle {
       color: var(--gold);
       font-size: 12px;
       letter-spacing: 2px;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
 
     .footer-links {
       display: flex;
       justify-content: center;
       flex-wrap: wrap;
-      gap: 17px;
-      margin-bottom: 23px;
+      gap: 18px;
+      margin-bottom: 22px;
     }
 
     .footer-links a {
       font-size: 13px;
+      color: var(--ivory);
     }
 
     .footer-links a:hover {
@@ -393,13 +474,13 @@
     }
 
     .copyright {
-      font-size: 12px;
+      font-size: 13px;
       color: #B9C4D0;
     }
 
-    /* RESPONSIVE DESIGN */
+    /* RESPONSIVE */
 
-    @media (max-width: 700px) {
+    @media (max-width: 750px) {
       body {
         font-size: 16px;
       }
@@ -409,16 +490,12 @@
       }
 
       .logo {
-        width: 155px;
-        max-height: 62px;
+        width: 160px;
+        max-height: 65px;
       }
 
       .menu-links {
         grid-template-columns: repeat(2, 1fr);
-      }
-
-      .menu-links a {
-        font-size: 13px;
       }
 
       .hero {
@@ -430,20 +507,11 @@
         aspect-ratio: 2.2 / 1;
       }
 
-      .publication-label {
-        font-size: 10px;
-        letter-spacing: 2px;
+      .intro {
+        padding: 20px 18px 35px;
       }
 
-      .welcome {
-        padding: 28px 18px 35px;
-      }
-
-      .welcome h1 {
-        font-size: 38px;
-      }
-
-      .welcome p {
+      .intro p {
         font-size: 16px;
       }
 
@@ -453,15 +521,26 @@
       }
 
       .section {
-        padding: 35px 0;
-      }
-
-      .section-heading {
-        font-size: 29px;
+        padding: 38px 0;
       }
 
       .section-description {
         font-size: 15px;
+      }
+
+      .welcome-content {
+        padding: 22px 20px;
+      }
+
+      .welcome-content p,
+      .about-paragraph p {
+        font-size: 16px;
+        line-height: 1.85;
+        text-align: left;
+      }
+
+      .about-paragraph {
+        padding: 20px;
       }
 
       .content-grid {
@@ -469,7 +548,7 @@
       }
 
       .content-card {
-        padding: 21px;
+        min-height: auto;
       }
 
       .content-card h3 {
@@ -480,17 +559,13 @@
         font-size: 15px;
       }
 
-      .category-grid {
+      .quick-links {
         grid-template-columns: repeat(2, 1fr);
       }
 
-      .category-item {
+      .quick-link {
+        padding: 17px 14px;
         font-size: 14px;
-        padding: 15px;
-      }
-
-      .category-item span {
-        font-size: 12px;
       }
 
       .announcement {
@@ -507,12 +582,8 @@
         grid-template-columns: 1fr;
       }
 
-      .category-grid {
+      .quick-links {
         grid-template-columns: 1fr;
-      }
-
-      .welcome h1 {
-        font-size: 33px;
       }
     }
   </style>
@@ -543,7 +614,6 @@
 
     <nav class="menu-panel" id="menuPanel">
       <div class="menu-links">
-
         <a href="index.html">HOME</a>
         <a href="about.html">ABOUT THE FOUNDER</a>
         <a href="publications.html">PUBLICATIONS</a>
@@ -551,73 +621,163 @@
         <a href="submissions.html">SUBMISSIONS</a>
         <a href="archives.html">ARCHIVES</a>
         <a href="contact.html">CONTACT</a>
-
       </div>
     </nav>
   </header>
 
   <!-- HOMEPAGE BANNER -->
 
-  <section class="hero">
-
-    <img class="banner"
-      src="banner.png"
-      alt="artikulo ni gio publication banner">
+  <section class="hero" id="home">
+    <img class="banner" src="banner.png"
+      alt="artikulo ni gio independent digital publication banner">
 
     <div class="publication-label">
       INDEPENDENT DIGITAL PUBLICATION
     </div>
-
   </section>
 
-  <!-- WELCOME MESSAGE -->
-
-  <section class="welcome">
-
-    <h1>Welcome to artikulo ni gio.</h1>
-
+  <div class="intro">
+    <h1>Stories. Ideas. Perspectives.</h1>
     <div class="gold-line"></div>
 
     <p>
-      A space where stories are shared, ideas are explored,
-      and perspectives find their voice.
+      A space for meaningful writing, thoughtful discussions,
+      creative expression, and informed perspectives.
     </p>
-
-  </section>
+  </div>
 
   <main>
 
-    <!-- SHORT INTRODUCTION -->
+    <!-- WELCOME MESSAGE -->
 
-    <section class="section">
+    <section class="section" id="welcome">
 
-      <h2 class="section-heading">
-        Beyond Words, Into Perspectives.
-      </h2>
+      <h2 class="section-heading">Welcome to artikulo ni gio</h2>
 
       <p class="section-description">
-        artikulo ni gio is an independent digital publication
-        dedicated to meaningful writing, informed discussions,
-        creative expression, and thoughtful perspectives.
-
-        It provides a platform for stories, opinions, literary
-        works, features, and academic contributions that encourage
-        readers to think, understand, and engage with the world
-        around them.
+        Every story deserves a space. Every idea deserves consideration.
+        Every perspective has the potential to make a difference.
       </p>
 
+      <div class="welcome-content">
+
+        <p>
+          Welcome to <strong>artikulo ni gio</strong>, an independent
+          digital publication created for individuals who value the power
+          of words, the importance of ideas, and the role of meaningful
+          conversations in understanding the world around us. This
+          platform brings together different forms of writing and
+          perspectives, providing a space where information, creativity,
+          reflection, and thoughtful discussion can find their place.
+        </p>
+
+        <p>
+          In a world where information moves quickly and opinions are
+          constantly shared, taking the time to read, examine, understand,
+          and reflect has become increasingly important. This publication
+          recognizes that writing is more than simply putting words
+          together. It is also a way of communicating experiences,
+          presenting arguments, documenting realities, questioning
+          assumptions, and contributing to conversations that matter.
+        </p>
+
+        <p>
+          Through its articles and written works, artikulo ni gio seeks
+          to provide readers with a variety of perspectives on relevant
+          issues, current events, social concerns, academic discussions,
+          literature, and other subjects worthy of exploration. It
+          welcomes both informative and creative expressions, recognizing
+          that different forms of writing can offer different ways of
+          understanding experiences, communities, and society.
+        </p>
+
+        <p>
+          This platform also believes in the value of shared voices.
+          Beyond the works of its founder, it welcomes contributions from
+          other writers and young individuals who wish to express their
+          thoughts, share their experiences, and present their ideas
+          through responsible and meaningful writing. Each contribution
+          is an opportunity to discover another perspective and encourage
+          a culture of expression, learning, and appreciation for the
+          written word.
+        </p>
+
+        <p>
+          Whether you are here to read an article, explore an academic
+          discussion, discover a new writer, or simply encounter an idea
+          that encourages you to think differently, you are welcome.
+          May this publication serve as a place where curiosity is
+          encouraged, perspectives are respected, and words are used
+          with purpose. Welcome, and thank you for being part of
+          <strong>artikulo ni gio.</strong>
+        </p>
+
+      </div>
+    </section>
+
+    <!-- SHORT INTRODUCTION -->
+
+    <section class="section" id="introduction">
+
+      <h2 class="section-heading">About the Publication</h2>
+
+      <p class="section-description">
+        Understanding the purpose, direction, and character of this
+        independent digital publication.
+      </p>
+
+      <div class="about-content">
+
+        <div class="about-paragraph">
+          <p>
+            <strong>artikulo ni gio</strong> is an independent digital
+            publication dedicated to the creation, presentation, and
+            sharing of written content across various fields and areas
+            of interest. It serves as a personal publishing platform
+            where articles, commentaries, literary works, features,
+            documentary pieces, specialized discussions, and academic
+            analyses may be presented to a wider readership.
+          </p>
+        </div>
+
+        <div class="about-paragraph">
+          <p>
+            The publication aims to encourage responsible writing,
+            critical thinking, informed discussion, and creative
+            expression. It recognizes the importance of accuracy,
+            proper attribution, clarity, and respect for different
+            perspectives. Its content may explore contemporary issues,
+            public affairs, social realities, education, culture,
+            literature, research, and other subjects that contribute
+            to public understanding and intellectual engagement.
+          </p>
+        </div>
+
+        <div class="about-paragraph">
+          <p>
+            Personally managed by its founder and publisher, artikulo
+            ni gio also provides opportunities for guest contributors
+            to share their written works. Submissions are subject to
+            review, proofreading, fact-checking when applicable, and
+            publication guidelines. The platform seeks to maintain a
+            publishing environment where contributors are properly
+            acknowledged and where readers can access meaningful,
+            thoughtfully prepared content.
+          </p>
+        </div>
+
+      </div>
     </section>
 
     <!-- FEATURED ARTICLES -->
 
-    <section class="section">
+    <section class="section" id="featured">
 
-      <h2 class="section-heading">
-        Featured Articles
-      </h2>
+      <h2 class="section-heading">Featured Articles</h2>
 
       <p class="section-description">
-        Selected stories and articles highlighted by the publication.
+        Selected articles highlighted for their relevance,
+        substance, and contribution to meaningful discussions.
       </p>
 
       <div class="content-grid">
@@ -627,157 +787,140 @@
         </div>
 
       </div>
-
     </section>
 
     <!-- LATEST PUBLICATIONS -->
 
-    <section class="section">
+    <section class="section" id="latest">
 
-      <h2 class="section-heading">
-        Latest Publications
-      </h2>
+      <h2 class="section-heading">Latest Publications</h2>
 
       <p class="section-description">
-        Discover the latest articles and written contributions
-        published on artikulo ni gio.
+        Catch up on the newest articles and written works published
+        on artikulo ni gio.
       </p>
 
       <div class="content-grid">
 
         <div class="empty-message">
-          There are currently no published entries.
-          New publications will be displayed here.
+          The latest publications will be displayed here.
+          Visit again for newly published works.
         </div>
 
       </div>
-
     </section>
 
     <!-- EDITOR'S PICKS -->
 
-    <section class="section">
+    <section class="section" id="editors-picks">
 
-      <h2 class="section-heading">
-        Editor's Picks
-      </h2>
+      <h2 class="section-heading">Editor's Picks</h2>
 
       <p class="section-description">
-        A curated selection of works chosen for their relevance,
-        substance, creativity, and thought-provoking perspectives.
+        A personal selection of noteworthy reads chosen by the
+        founder and publisher of artikulo ni gio.
       </p>
 
       <div class="content-grid">
 
         <div class="empty-message">
-          The editor's selections will be featured here.
+          Editor's Picks will feature selected works recommended
+          for readers to explore.
         </div>
 
       </div>
-
     </section>
 
     <!-- FEATURED CONTRIBUTORS -->
 
-    <section class="section">
+    <section class="section" id="contributors">
 
-      <h2 class="section-heading">
-        Featured Contributors
-      </h2>
+      <h2 class="section-heading">Featured Contributors</h2>
 
       <p class="section-description">
-        Recognizing the writers and contributors who share their
-        voices, experiences, knowledge, and ideas through this platform.
+        Recognizing the writers and contributors whose ideas,
+        experiences, and perspectives enrich this publication.
       </p>
 
       <div class="content-grid">
 
         <div class="empty-message">
-          Contributor profiles and featured authors will appear here.
+          Featured contributor profiles will appear here
+          as guest works are published.
         </div>
 
       </div>
-
     </section>
 
     <!-- ANNOUNCEMENTS -->
 
-    <section class="section">
+    <section class="section" id="announcements">
 
-      <h2 class="section-heading">
-        Announcements
-      </h2>
+      <h2 class="section-heading">Announcements</h2>
 
       <p class="section-description">
-        Stay informed about publication updates, submission calls,
-        special features, and other important announcements.
+        Updates, publication notices, opportunities, and other
+        important information for readers and contributors.
       </p>
 
       <div class="announcement">
 
-        <h3>Stay Connected</h3>
+        <h3>Welcome to artikulo ni gio!</h3>
 
         <p>
-          Important announcements and publication updates
-          will be posted in this section. Visit this page
-          regularly for the latest information.
+          Our independent digital publication is now online.
+          Explore the platform, discover its different publication
+          categories, and stay tuned for upcoming articles,
+          academic works, and contributor features.
         </p>
 
       </div>
-
     </section>
 
     <!-- QUICK LINKS -->
 
-    <section class="section">
+    <section class="section" id="quick-links">
 
-      <h2 class="section-heading">
-        Explore Our Categories
-      </h2>
+      <h2 class="section-heading">Explore Our Categories</h2>
 
       <p class="section-description">
-        Find the kind of writing and perspectives you want to read.
+        Discover different forms of writing and explore the
+        subjects and perspectives presented in our publication.
       </p>
 
-      <div class="category-grid">
+      <div class="quick-links">
 
-        <a class="category-item" href="publications.html#news">
+        <a class="quick-link" href="publications.html?category=news">
           News
-          <span>Current events and developments</span>
+          <span>Current events and information</span>
         </a>
 
-        <a class="category-item" href="publications.html#opinion">
+        <a class="quick-link" href="publications.html?category=opinion">
           Opinion
-          <span>Commentary and perspectives</span>
+          <span>Commentaries and perspectives</span>
         </a>
 
-        <a class="category-item" href="publications.html#literary">
+        <a class="quick-link" href="publications.html?category=literary">
           Literary
-          <span>Creative and literary expression</span>
+          <span>Creative and literary expressions</span>
         </a>
 
-        <a class="category-item" href="publications.html#features">
+        <a class="quick-link" href="publications.html?category=features">
           Features
           <span>People, places, and stories</span>
         </a>
 
-        <a class="category-item" href="publications.html#documentary">
+        <a class="quick-link" href="publications.html?category=documentary">
           Documentary
-          <span>Documented accounts and narratives</span>
+          <span>Documented stories and realities</span>
         </a>
 
-        <a class="category-item" href="publications.html#specialized">
+        <a class="quick-link" href="publications.html?category=specialized">
           Specialized Articles
-          <span>Focused topics and discussions</span>
-        </a>
-
-        <a class="category-item" href="academic.html">
-          Academic Works
-          <span>Research and scholarly writing</span>
+          <span>Focused and subject-specific discussions</span>
         </a>
 
       </div>
-
     </section>
 
   </main>
@@ -786,16 +929,13 @@
 
   <footer class="site-footer">
 
-    <h2 class="footer-title">
-      artikulo ni gio
-    </h2>
+    <h2 class="footer-title">artikulo ni gio</h2>
 
     <p class="footer-subtitle">
       INDEPENDENT DIGITAL PUBLICATION
     </p>
 
     <div class="footer-links">
-
       <a href="index.html">HOME</a>
       <a href="about.html">ABOUT THE FOUNDER</a>
       <a href="publications.html">PUBLICATIONS</a>
@@ -803,19 +943,18 @@
       <a href="submissions.html">SUBMISSIONS</a>
       <a href="archives.html">ARCHIVES</a>
       <a href="contact.html">CONTACT</a>
-
     </div>
 
     <p class="copyright">
-      &copy; <span id="currentYear"></span>
-      artikulo ni gio. All rights reserved.
+      &copy; <span id="currentYear"></span> artikulo ni gio.
+      All rights reserved.
     </p>
 
   </footer>
 
-  <script>
+  <!-- JAVASCRIPT -->
 
-    // HAMBURGER MENU
+  <script>
 
     const menuButton = document.getElementById("menuButton");
     const menuPanel = document.getElementById("menuPanel");
@@ -835,8 +974,6 @@
 
     });
 
-    // CLOSE MENU AFTER CLICKING A LINK
-
     document.querySelectorAll(".menu-links a").forEach(function(link) {
 
       link.addEventListener("click", function() {
@@ -845,12 +982,11 @@
         menuButton.classList.remove("active");
 
         menuButton.setAttribute("aria-expanded", "false");
+        menuButton.setAttribute("aria-label", "Open navigation menu");
 
       });
 
     });
-
-    // AUTOMATIC COPYRIGHT YEAR
 
     document.getElementById("currentYear").textContent =
       new Date().getFullYear();
