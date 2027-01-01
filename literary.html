@@ -1,1 +1,684 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#142B4A">
+  <meta name="description" content="Literary works and creative compositions published by artikulo ni gio.">
+  <title>Literary | artikulo ni gio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --navy: #142B4A;
+      --ivory: #F5F1E8;
+      --gold: #C5A66A;
+      --slate: #64748B;
+      --charcoal: #252B33;
+      --white: #FFFFFF;
+      --line: #DED8CC;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 100px;
+    }
+
+    body {
+      font-family: "Century Gothic", CenturyGothic, AppleGothic, sans-serif;
+      color: var(--charcoal);
+      background: var(--ivory);
+      font-size: 17px;
+      line-height: 1.8;
+      min-height: 100vh;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image: url("watermark.png");
+      background-position: center;
+      background-size: cover;
+      background-repeat: no-repeat;
+      opacity: 0.10;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    h1, h2, h3, h4, .brand-name {
+      font-family: "League Spartan", sans-serif;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* HEADER */
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(245,241,232,0.98);
+      border-bottom: 3px solid var(--gold);
+      box-shadow: 0 3px 15px rgba(20,43,74,0.08);
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: auto;
+      padding: 12px 25px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      width: 190px;
+      max-height: 75px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .menu-button {
+      width: 50px;
+      height: 48px;
+      border: 1px solid var(--navy);
+      border-radius: 5px;
+      background: var(--navy);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      padding: 9px;
+    }
+
+    .menu-button span {
+      width: 26px;
+      height: 3px;
+      background: var(--ivory);
+      border-radius: 3px;
+      transition: 0.25s;
+    }
+
+    .menu-button.active span:nth-child(1) {
+      transform: translateY(9px) rotate(45deg);
+    }
+
+    .menu-button.active span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .menu-button.active span:nth-child(3) {
+      transform: translateY(-9px) rotate(-45deg);
+    }
+
+    .menu-panel {
+      display: none;
+      background: var(--navy);
+      padding: 18px 24px 25px;
+      border-top: 1px solid rgba(197,166,106,0.5);
+    }
+
+    .menu-panel.open {
+      display: block;
+    }
+
+    .menu-links {
+      max-width: 1150px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .menu-links a {
+      color: var(--ivory);
+      padding: 14px;
+      font-size: 14px;
+      font-weight: bold;
+      letter-spacing: 0.4px;
+      border-bottom: 1px solid rgba(197,166,106,0.3);
+      transition: 0.2s;
+    }
+
+    .menu-links a:hover {
+      color: var(--gold);
+      background: rgba(255,255,255,0.05);
+    }
+
+    /* BANNER */
+
+    .hero {
+      max-width: 1250px;
+      margin: 28px auto 0;
+      padding: 0 22px;
+    }
+
+    .banner {
+      width: 100%;
+      display: block;
+      aspect-ratio: 3 / 1;
+      object-fit: cover;
+      border: 1px solid var(--gold);
+    }
+
+    .publication-label {
+      text-align: center;
+      margin: 18px 0 20px;
+      color: var(--navy);
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 3px;
+    }
+
+    /* INTRODUCTION */
+
+    .intro {
+      text-align: center;
+      max-width: 850px;
+      margin: auto;
+      padding: 25px 25px 45px;
+    }
+
+    .intro h1 {
+      font-size: clamp(35px, 5vw, 54px);
+      color: var(--navy);
+      margin-bottom: 15px;
+    }
+
+    .intro p {
+      font-size: 18px;
+      color: var(--slate);
+      line-height: 1.8;
+    }
+
+    .gold-line {
+      width: 90px;
+      height: 3px;
+      background: var(--gold);
+      margin: 22px auto;
+    }
+
+    /* MAIN CONTENT */
+
+    main {
+      max-width: 1100px;
+      margin: auto;
+      padding: 0 25px 65px;
+    }
+
+    .section {
+      padding: 48px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .section-heading {
+      color: var(--navy);
+      font-size: clamp(29px, 4vw, 38px);
+      margin-bottom: 12px;
+      text-transform: uppercase;
+    }
+
+    .section-description {
+      color: var(--slate);
+      font-size: 16px;
+      margin-bottom: 30px;
+      max-width: 850px;
+      line-height: 1.8;
+    }
+
+    .back-link {
+      display: inline-block;
+      color: var(--navy);
+      font-size: 14px;
+      font-weight: bold;
+      margin-bottom: 25px;
+      border-bottom: 1px solid var(--gold);
+    }
+
+    .back-link:hover {
+      color: var(--gold);
+    }
+
+    /* LITERARY ARTICLE FEATURE */
+
+    .article-card {
+      display: grid;
+      grid-template-columns: minmax(280px, 0.85fr) minmax(0, 1.15fr);
+      align-items: center;
+      gap: 38px;
+      background: rgba(255,255,255,0.90);
+      border: 1px solid var(--line);
+      border-top: 4px solid var(--gold);
+      padding: 30px;
+    }
+
+    .illustration-wrap {
+      width: 100%;
+    }
+
+    .article-illustration {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: contain;
+      display: block;
+      background: var(--ivory);
+      border: 1px solid var(--line);
+    }
+
+    .illustration-credit {
+      color: var(--slate);
+      font-size: 13px;
+      font-style: italic;
+      text-align: center;
+      margin-top: 9px;
+      line-height: 1.5;
+    }
+
+    .article-information {
+      min-width: 0;
+    }
+
+    .content-tag {
+      display: inline-block;
+      color: var(--navy);
+      background: var(--ivory);
+      border-left: 4px solid var(--gold);
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 1.2px;
+      margin-bottom: 18px;
+    }
+
+    .article-title {
+      font-family: "League Spartan", sans-serif;
+      color: var(--navy);
+      font-size: clamp(36px, 4.5vw, 57px);
+      font-weight: 800;
+      line-height: 1.05;
+      margin-bottom: 22px;
+      overflow-wrap: break-word;
+    }
+
+    .article-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+      color: var(--slate);
+      font-size: 13px;
+      line-height: 1.7;
+      margin-bottom: 27px;
+    }
+
+    .article-author {
+      color: var(--charcoal);
+      font-weight: bold;
+    }
+
+    .meta-divider {
+      color: var(--gold);
+      font-weight: bold;
+      padding: 0 3px;
+    }
+
+    .read-button {
+      display: inline-block;
+      background: var(--navy);
+      color: var(--ivory);
+      padding: 13px 21px;
+      border-bottom: 3px solid var(--gold);
+      font-size: 13px;
+      font-weight: bold;
+      letter-spacing: 0.5px;
+      transition: 0.2s;
+    }
+
+    .read-button:hover {
+      background: #203D60;
+      transform: translateY(-2px);
+    }
+
+    /* FOOTER */
+
+    .site-footer {
+      background: var(--navy);
+      color: var(--ivory);
+      padding: 40px 22px;
+      text-align: center;
+      border-top: 4px solid var(--gold);
+    }
+
+    .footer-title {
+      font-size: 29px;
+      margin-bottom: 5px;
+    }
+
+    .footer-subtitle {
+      color: var(--gold);
+      font-size: 12px;
+      letter-spacing: 2px;
+      margin-bottom: 20px;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin-bottom: 22px;
+    }
+
+    .footer-links a {
+      font-size: 13px;
+      color: var(--ivory);
+    }
+
+    .footer-links a:hover {
+      color: var(--gold);
+    }
+
+    .copyright {
+      font-size: 13px;
+      color: #B9C4D0;
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 750px) {
+      body {
+        font-size: 16px;
+      }
+
+      .header-inner {
+        padding: 10px 15px;
+      }
+
+      .logo {
+        width: 160px;
+        max-height: 65px;
+      }
+
+      .menu-links {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .hero {
+        padding: 0 12px;
+        margin-top: 15px;
+      }
+
+      .banner {
+        aspect-ratio: 2.2 / 1;
+      }
+
+      .intro {
+        padding: 20px 18px 35px;
+      }
+
+      .intro p {
+        font-size: 16px;
+      }
+
+      main {
+        padding-left: 17px;
+        padding-right: 17px;
+      }
+
+      .section {
+        padding: 38px 0;
+      }
+
+      .section-description {
+        font-size: 15px;
+      }
+
+      .article-card {
+        grid-template-columns: 1fr;
+        gap: 23px;
+        padding: 20px;
+      }
+
+      .article-illustration {
+        max-width: 520px;
+        margin: auto;
+      }
+
+      .article-title {
+        font-size: clamp(36px, 10vw, 48px);
+      }
+
+      .article-meta {
+        font-size: 12px;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .menu-links {
+        grid-template-columns: 1fr;
+      }
+
+      .article-card {
+        padding: 15px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER AND HAMBURGER MENU -->
+
+  <header class="site-header">
+    <div class="header-inner">
+
+      <a href="index.html" aria-label="artikulo ni gio home">
+        <img class="logo" src="logo.png" alt="artikulo ni gio logo">
+      </a>
+
+      <button class="menu-button" id="menuButton"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="menuPanel">
+
+        <span></span>
+        <span></span>
+        <span></span>
+
+      </button>
+    </div>
+
+    <nav class="menu-panel" id="menuPanel">
+      <div class="menu-links">
+        <a href="index.html">HOME</a>
+        <a href="about.html">ABOUT THE FOUNDER</a>
+        <a href="publications.html">PUBLICATIONS</a>
+        <a href="academic.html">ACADEMIC WORKS &amp; ANALYSES</a>
+        <a href="submissions.html">SUBMISSIONS</a>
+        <a href="archives.html">ARCHIVES</a>
+        <a href="contact.html">CONTACT</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- BANNER -->
+
+  <section class="hero">
+    <img class="banner" src="banner.png"
+      alt="artikulo ni gio independent digital publication banner">
+
+    <div class="publication-label">
+      INDEPENDENT DIGITAL PUBLICATION
+    </div>
+  </section>
+
+  <!-- INTRODUCTION -->
+
+  <div class="intro">
+    <h1>Literary</h1>
+    <div class="gold-line"></div>
+
+    <p>
+      Creative expressions, literary compositions, and written works
+      that explore imagination, faith, ideas, and human experience.
+    </p>
+  </div>
+
+  <main>
+
+    <section class="section" id="literary-articles">
+
+      <a class="back-link" href="publications.html">
+        &larr; BACK TO PUBLICATIONS
+      </a>
+
+      <h2 class="section-heading">Published Literary Works</h2>
+
+      <p class="section-description">
+        Explore literary pieces published by artikulo ni gio.
+        Select an article to read its complete text.
+      </p>
+
+      <!-- ARTICLE 001 -->
+
+      <div class="article-card">
+
+        <div class="illustration-wrap">
+
+          <img
+            class="article-illustration"
+            src="ngayong-2027-naman-lord.png"
+            alt="Illustration for Ngayong 2027 Naman, Lord, featuring a young man in a red shirt beneath fireworks">
+
+          <p class="illustration-credit">
+            Illustration by <strong>Dave Garcillano</strong>
+          </p>
+
+        </div>
+
+        <div class="article-information">
+
+          <span class="content-tag">PANITIKAN</span>
+
+          <h3 class="article-title">
+            Ngayong 2027 Naman, Lord
+          </h3>
+
+          <p class="article-meta">
+            <span class="article-author">
+              PELAGIO Y. MONARES JR.
+            </span>
+
+            <span class="meta-divider">|</span>
+
+            <time datetime="2027-01-01">
+              JANUARY 1, 2027
+            </time>
+          </p>
+
+          <a
+            class="read-button"
+            href="articles/ngayong-2027-naman-lord.html">
+            READ FULL ARTICLE &rarr;
+          </a>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+
+  <footer class="site-footer">
+
+    <h2 class="footer-title">artikulo ni gio</h2>
+
+    <p class="footer-subtitle">
+      INDEPENDENT DIGITAL PUBLICATION
+    </p>
+
+    <div class="footer-links">
+      <a href="index.html">HOME</a>
+      <a href="about.html">ABOUT THE FOUNDER</a>
+      <a href="publications.html">PUBLICATIONS</a>
+      <a href="academic.html">ACADEMIC WORKS</a>
+      <a href="submissions.html">SUBMISSIONS</a>
+      <a href="archives.html">ARCHIVES</a>
+      <a href="contact.html">CONTACT</a>
+    </div>
+
+    <p class="copyright">
+      &copy; <span id="currentYear"></span> artikulo ni gio.
+      All rights reserved.
+    </p>
+
+  </footer>
+
+  <!-- JAVASCRIPT -->
+
+  <script>
+
+    // HAMBURGER MENU
+
+    const menuButton = document.getElementById("menuButton");
+    const menuPanel = document.getElementById("menuPanel");
+
+    menuButton.addEventListener("click", function() {
+
+      const isOpen = menuPanel.classList.toggle("open");
+
+      menuButton.classList.toggle("active", isOpen);
+      menuButton.setAttribute("aria-expanded", isOpen);
+
+      menuButton.setAttribute(
+        "aria-label",
+        isOpen ? "Close navigation menu" : "Open navigation menu"
+      );
+
+    });
+
+    document.querySelectorAll(".menu-links a").forEach(function(link) {
+
+      link.addEventListener("click", function() {
+
+        menuPanel.classList.remove("open");
+        menuButton.classList.remove("active");
+
+        menuButton.setAttribute("aria-expanded", "false");
+        menuButton.setAttribute("aria-label", "Open navigation menu");
+
+      });
+
+    });
+
+    // CURRENT YEAR
+
+    document.getElementById("currentYear").textContent =
+      new Date().getFullYear();
+
+  </script>
+
+</body>
+</html>
+
