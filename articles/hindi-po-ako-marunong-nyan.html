@@ -1,1 +1,951 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#142B4A">
+  <meta name="description" content="Hindi po ako marunong n'yan — a literary reflection by Pelagio Monares Jr.">
+  <title>Hindi po ako marunong n'yan | artikulo ni gio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --navy: #142B4A;
+      --ivory: #F5F1E8;
+      --gold: #C5A66A;
+      --slate: #64748B;
+      --charcoal: #252B33;
+      --white: #FFFFFF;
+      --line: #DED8CC;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 100px;
+    }
+
+    body {
+      font-family: "League Spartan", sans-serif;
+      color: var(--charcoal);
+      background: var(--ivory);
+      font-size: 18px;
+      line-height: 1.8;
+      min-height: 100vh;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image: url("../watermark.png");
+      background-position: center;
+      background-size: cover;
+      background-repeat: no-repeat;
+      opacity: 0.10;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: "League Spartan", sans-serif;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    /* HEADER */
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(245,241,232,0.98);
+      border-bottom: 3px solid var(--gold);
+      box-shadow: 0 3px 15px rgba(20,43,74,0.08);
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: auto;
+      padding: 12px 25px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      width: 190px;
+      max-height: 75px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .menu-button {
+      width: 50px;
+      height: 48px;
+      border: 1px solid var(--navy);
+      border-radius: 5px;
+      background: var(--navy);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      padding: 9px;
+    }
+
+    .menu-button span {
+      width: 26px;
+      height: 3px;
+      background: var(--ivory);
+      border-radius: 3px;
+      transition: 0.25s;
+    }
+
+    .menu-button.active span:nth-child(1) {
+      transform: translateY(9px) rotate(45deg);
+    }
+
+    .menu-button.active span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .menu-button.active span:nth-child(3) {
+      transform: translateY(-9px) rotate(-45deg);
+    }
+
+    .menu-panel {
+      display: none;
+      background: var(--navy);
+      padding: 18px 24px 25px;
+      border-top: 1px solid rgba(197,166,106,0.5);
+    }
+
+    .menu-panel.open {
+      display: block;
+    }
+
+    .menu-links {
+      max-width: 1150px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .menu-links a {
+      color: var(--ivory);
+      padding: 14px;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      border-bottom: 1px solid rgba(197,166,106,0.3);
+      transition: 0.2s;
+    }
+
+    .menu-links a:hover {
+      color: var(--gold);
+      background: rgba(255,255,255,0.05);
+    }
+
+    /* BANNER */
+
+    .hero {
+      max-width: 1250px;
+      margin: 28px auto 0;
+      padding: 0 22px;
+    }
+
+    .banner {
+      width: 100%;
+      display: block;
+      aspect-ratio: 3 / 1;
+      object-fit: cover;
+      border: 1px solid var(--gold);
+    }
+
+    .publication-label {
+      text-align: center;
+      margin: 18px 0 20px;
+      color: var(--navy);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 3px;
+    }
+
+    /* ARTICLE HEADER */
+
+    main {
+      max-width: 1000px;
+      margin: auto;
+      padding: 0 25px 70px;
+    }
+
+    .article-header {
+      text-align: center;
+      padding: 30px 20px 35px;
+    }
+
+    .article-category {
+      color: var(--gold);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .article-title {
+      color: var(--navy);
+      font-size: clamp(38px, 6vw, 64px);
+      font-weight: 800;
+      line-height: 1.08;
+      max-width: 900px;
+      margin: auto;
+      text-transform: uppercase;
+    }
+
+    .gold-line {
+      width: 90px;
+      height: 3px;
+      background: var(--gold);
+      margin: 25px auto;
+    }
+
+    .article-byline {
+      color: var(--slate);
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    .article-byline .author {
+      color: var(--navy);
+      font-weight: 800;
+    }
+
+    /* SHARE BUTTON */
+
+    .share-area {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      margin: 22px auto 0;
+    }
+
+    .share-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 12px 23px;
+      background: var(--navy);
+      color: var(--ivory);
+      border: 1px solid var(--navy);
+      border-radius: 4px;
+      font-family: "League Spartan", sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s, border-color 0.2s;
+    }
+
+    .share-button:hover {
+      background: var(--gold);
+      color: var(--navy);
+      border-color: var(--gold);
+    }
+
+    .share-button:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 4px;
+    }
+
+    .share-button svg {
+      flex-shrink: 0;
+    }
+
+    .share-status {
+      min-height: 20px;
+      color: var(--slate);
+      font-size: 13px;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    /* ARTICLE ILLUSTRATION */
+
+    .illustration-section {
+      max-width: 850px;
+      margin: 15px auto 45px;
+    }
+
+    .article-illustration {
+      width: 100%;
+      display: block;
+      max-height: 650px;
+      object-fit: contain;
+      background: rgba(255,255,255,0.65);
+      border: 1px solid var(--line);
+    }
+
+    .illustration-credit {
+      text-align: right;
+      color: var(--slate);
+      font-size: 13px;
+      font-weight: 500;
+      margin-top: 10px;
+    }
+
+    .illustration-credit strong {
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    /* ARTICLE BODY */
+
+    .article-content {
+      max-width: 780px;
+      margin: auto;
+      padding-top: 35px;
+      border-top: 1px solid var(--line);
+    }
+
+    .article-content p {
+      font-family: "League Spartan", sans-serif;
+      color: var(--charcoal);
+      font-size: 20px;
+      font-weight: 400;
+      line-height: 1.9;
+      letter-spacing: 0.1px;
+      margin-bottom: 27px;
+      text-align: justify;
+    }
+
+    .article-content .opening-paragraph {
+      font-weight: 500;
+    }
+
+    .article-content .closing-paragraph {
+      margin-bottom: 0;
+    }
+
+    /* ARTICLE END */
+
+    .article-end {
+      max-width: 780px;
+      margin: 45px auto 0;
+      padding-top: 25px;
+      border-top: 1px solid var(--line);
+      text-align: center;
+    }
+
+    .article-end p {
+      color: var(--gold);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 3px;
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-top: 30px;
+      color: var(--navy);
+      font-size: 14px;
+      font-weight: 700;
+      border-bottom: 1px solid var(--gold);
+      padding-bottom: 5px;
+      transition: 0.2s;
+    }
+
+    .back-link:hover {
+      color: var(--gold);
+    }
+
+    /* FOOTER */
+
+    .site-footer {
+      background: var(--navy);
+      color: var(--ivory);
+      padding: 40px 22px;
+      text-align: center;
+      border-top: 4px solid var(--gold);
+    }
+
+    .footer-title {
+      font-size: 29px;
+      margin-bottom: 5px;
+    }
+
+    .footer-subtitle {
+      color: var(--gold);
+      font-size: 12px;
+      letter-spacing: 2px;
+      margin-bottom: 20px;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin-bottom: 22px;
+    }
+
+    .footer-links a {
+      font-size: 13px;
+      color: var(--ivory);
+    }
+
+    .footer-links a:hover {
+      color: var(--gold);
+    }
+
+    .copyright {
+      font-size: 13px;
+      color: #B9C4D0;
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 750px) {
+      body {
+        font-size: 16px;
+      }
+
+      .header-inner {
+        padding: 10px 15px;
+      }
+
+      .logo {
+        width: 160px;
+        max-height: 65px;
+      }
+
+      .menu-links {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .hero {
+        padding: 0 12px;
+        margin-top: 15px;
+      }
+
+      .banner {
+        aspect-ratio: 2.2 / 1;
+      }
+
+      main {
+        padding-left: 17px;
+        padding-right: 17px;
+      }
+
+      .article-header {
+        padding: 25px 8px 25px;
+      }
+
+      .article-title {
+        font-size: clamp(35px, 9vw, 48px);
+      }
+
+      .article-byline {
+        font-size: 13px;
+        line-height: 1.7;
+      }
+
+      .illustration-section {
+        margin: 10px auto 35px;
+      }
+
+      .article-content {
+        padding-top: 27px;
+      }
+
+      .article-content p {
+        font-size: 18px;
+        line-height: 1.85;
+        text-align: left;
+        margin-bottom: 23px;
+      }
+
+      .illustration-credit {
+        font-size: 12px;
+      }
+
+      .share-button {
+        width: auto;
+        min-width: 175px;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .menu-links {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+
+  <header class="site-header">
+    <div class="header-inner">
+
+      <a href="../index.html" aria-label="artikulo ni gio home">
+        <img class="logo" src="../logo.png" alt="artikulo ni gio logo">
+      </a>
+
+      <button class="menu-button" id="menuButton"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="menuPanel">
+
+        <span></span>
+        <span></span>
+        <span></span>
+
+      </button>
+    </div>
+
+    <nav class="menu-panel" id="menuPanel">
+      <div class="menu-links">
+        <a href="../index.html">HOME</a>
+        <a href="../about.html">ABOUT THE FOUNDER</a>
+        <a href="../publications.html">PUBLICATIONS</a>
+        <a href="../academic.html">ACADEMIC WORKS &amp; ANALYSES</a>
+        <a href="../submissions.html">SUBMISSIONS</a>
+        <a href="../archives.html">ARCHIVES</a>
+        <a href="../contact.html">CONTACT</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- BANNER -->
+
+  <section class="hero">
+    <img class="banner" src="../banner.png"
+      alt="artikulo ni gio independent digital publication banner">
+
+    <div class="publication-label">
+      INDEPENDENT DIGITAL PUBLICATION
+    </div>
+  </section>
+
+  <!-- ARTICLE -->
+
+  <main>
+
+    <header class="article-header">
+
+      <p class="article-category">LITERARY</p>
+
+      <h1 class="article-title">
+        HINDI PO AKO MARUNONG N'YAN
+      </h1>
+
+      <div class="gold-line"></div>
+
+      <p class="article-byline">
+        <span class="author">PELAGIO MONARES JR.</span>
+        &nbsp; | &nbsp;
+        JANUARY 1, 2027
+      </p>
+
+      <!-- SHARE ARTICLE BUTTON -->
+
+      <div class="share-area">
+
+        <button class="share-button" id="shareArticle"
+          type="button" aria-label="Share this article">
+
+          <svg xmlns="http://www.w3.org/2000/svg"
+            width="19" height="19" viewBox="0 0 24 24"
+            fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+
+            <circle cx="18" cy="5" r="3"></circle>
+            <circle cx="6" cy="12" r="3"></circle>
+            <circle cx="18" cy="19" r="3"></circle>
+            <path d="m8.6 13.5 6.8 4"></path>
+            <path d="m15.4 6.5-6.8 4"></path>
+
+          </svg>
+
+          SHARE ARTICLE
+
+        </button>
+
+        <p class="share-status" id="shareStatus"
+          role="status" aria-live="polite"></p>
+
+      </div>
+
+    </header>
+
+    <!-- ILLUSTRATION -->
+
+    <section class="illustration-section">
+
+      <img
+        class="article-illustration"
+        src="../second.png"
+        alt="Illustration for Hindi po ako marunong n'yan">
+
+      <p class="illustration-credit">
+        Illustration by <strong>DAVE GARCILLANO</strong>
+      </p>
+
+    </section>
+
+    <!-- FULL ARTICLE -->
+
+    <article class="article-content">
+
+      <p class="opening-paragraph">
+        “Hindi po ako marunong n'yan.”
+      </p>
+
+      <p>
+        Iyon agad ang nasabi ko nang iabot sa akin ng aking kaklase ang laptop na kanina pa niya inaayos. May kung anong problema raw sa presentation namin, at kailangan daw ayusin ang ilang bahagi bago ipasa sa aming guro.
+      </p>
+
+      <p>
+        “Subukan mo lang. Madali lang naman 'yan,” sagot niya habang itinutulak palapit sa akin ang laptop.
+      </p>
+
+      <p>
+        Napatingin ako sa screen. Maraming nakabukas na tabs, may mga kung anu-anong buttons, at may mga simbolong hindi ko man lang maintindihan kung para saan. Para akong pinaupo sa harap ng isang makinang may sariling wika.
+      </p>
+
+      <p>
+        “Hindi talaga ako marunong n'yan,” ulit ko.
+      </p>
+
+      <p>
+        Ngumiti lang siya. “Eh, paano ka matututo kung hindi mo susubukan?”
+      </p>
+
+      <p>
+        Hindi ako nakasagot.
+      </p>
+
+      <p>
+        Kinuha ko ang laptop at nagsimulang mag-click kung saan-saan. May mga pagkakataong hindi ko alam kung tama ba ang pinipindot ko. Minsan, mas lalo pang nagulo ang presentation. May mga tekstong biglang lumaki, may mga larawang nawala, at may mga pahinang hindi ko na alam kung paano ibabalik sa dati.
+      </p>
+
+      <p>
+        Napabuntong-hininga ako.
+      </p>
+
+      <p>
+        “Hayaan mo na. Baka masira ko pa lalo.”
+      </p>
+
+      <p>
+        Pero hindi niya agad kinuha ang laptop.
+      </p>
+
+      <p>
+        “Okay lang 'yan. Aralin mo lang.”
+      </p>
+
+      <p>
+        Kaya sinubukan kong muli.
+      </p>
+
+      <p>
+        Pinagmasdan ko ang bawat pindutan, naghanap ng paraan, at isa-isang inintindi kung paano gumagana ang mga ito. Hindi ko agad nakuha ang tamang sagot. Ilang beses akong nagkamali bago ko natuklasan kung paano ayusin ang isang simpleng problema sa presentation.
+      </p>
+
+      <p>
+        At nang tuluyan kong maayos ang isang pahina, napangiti ako.
+      </p>
+
+      <p>
+        “Uy, gumana!”
+      </p>
+
+      <p>
+        “'Di ba? Kaya mo naman pala.”
+      </p>
+
+      <p>
+        Hindi ko alam kung bakit, pero parang ang laki ng nagawa ko. Isang pahina lang naman ang naayos ko, pero pakiramdam ko ay may bago akong natuklasan.
+      </p>
+
+      <p>
+        Pag-uwi ko, naisip ko kung ilang beses ko nang ginamit ang salitang hindi ko alam.
+      </p>
+
+      <p>
+        Hindi ako marunong mag-edit.
+        Hindi ako marunong magsalita sa harap ng maraming tao.
+        Hindi ako marunong mag-drawing.
+        Hindi ako marunong magluto ng ganito.
+        Hindi ako marunong gumawa ng ganoon.
+      </p>
+
+      <p>
+        Parang naging paborito ko nang dahilan ang mga salitang iyon. Kapag may bagay na hindi ko kayang gawin, agad ko na itong iniiwasan. Kapag may bagong pagkakataon, mas nauuna ang takot kong magkamali kaysa sa kagustuhan kong matuto.
+      </p>
+
+      <p>
+        Minsan, gusto nating maging magaling agad. Gusto nating alam na natin ang lahat bago pa man tayo magsimula. Ayaw nating magmukhang walang alam, ayaw nating magtanong, at higit sa lahat, ayaw nating makita ng ibang tao na may mga bagay pa tayong hindi kayang gawin.
+      </p>
+
+      <p>
+        Pero kailan nga ba naging kasalanan ang hindi pag-alam?
+      </p>
+
+      <p>
+        Naalala ko tuloy ang isang batang unang beses humawak ng lapis. Hindi naman niya agad alam kung paano isulat ang pangalan niya. May mga titik na baluktot, may mga letrang baliktad, at may mga pagkakataong hindi niya maintindihan kung bakit hindi magkasya sa guhit ang kaniyang sinusulat.
+      </p>
+
+      <p>
+        Pero hindi naman natin siya tatawaging walang kakayahan dahil lamang hindi pa siya marunong.
+      </p>
+
+      <p>
+        Dahil alam nating natututo pa lang siya.
+      </p>
+
+      <p>
+        Ganoon din naman tayo.
+      </p>
+
+      <p>
+        Hindi lahat ng bagay ay kailangang alam mo na. Hindi mo kailangang maging mahusay sa lahat ng larangan para masabing may kakayahan ka. Hindi mo kailangang sabayan ang bilis ng pagkatuto ng ibang tao, dahil magkakaiba naman tayo ng pinagdaraanan, pagkakataon, at panahon.
+      </p>
+
+      <p>
+        May mga taong mabilis matuto, mayroon namang kailangang ulit-ulitin bago tuluyang maintindihan ang isang bagay. May mga taong ilang minuto lang ang kailangan, samantalang ang iba ay ilang araw, buwan, o taon.
+      </p>
+
+      <p>
+        At walang masama roon.
+      </p>
+
+      <p>
+        Ang mahalaga, hindi mo hinahayaang manatiling dahilan ang hindi mo alam para hindi mo na subukang matutuhan.
+      </p>
+
+      <p>
+        Hindi mo rin kailangang gawin ang lahat nang sabay-sabay. Kung hindi mo pa kayang tapusin ang isang buong gawain, magsimula ka sa isang bahagi. Kung hindi mo pa kayang kabisaduhin ang lahat, unawain mo muna ang isang konsepto. Kung hindi mo pa kayang maging mahusay, hayaan mong maging baguhan ka muna.
+      </p>
+
+      <p>
+        Dahil sa bawat pagkakataong may bago kang natututuhan, may panalo ka nang naiuuwi.
+      </p>
+
+      <p>
+        Hindi man iyon napapansin ng ibang tao, hindi man iyon karapat-dapat ipagdiwang sa harap ng maraming tao, mahalaga pa rin iyon.
+      </p>
+
+      <p>
+        Isang bagong salita na natutuhan mo. Isang problemang nasagutan mo nang hindi humihingi ng tulong. Isang gawaing dati mong kinatatakutan pero ngayon ay kaya mo nang subukan. Maliliit na bagay, oo, pero bahagi ang mga iyon ng pag-usad mo.
+      </p>
+
+      <p>
+        Hindi mo kailangang mamaster ang lahat ngayon. Darating ka rin doon, basta't patuloy kang natututo.
+      </p>
+
+      <p>
+        Kaya sa susunod na may mag-abot sa iyo ng isang bagay na hindi mo alam kung paano gawin, huwag mong agad isara ang pinto.
+      </p>
+
+      <p>
+        Maaari mong sabihing, “Hindi pa po ako marunong n'yan.”
+      </p>
+
+      <p>
+        Pansinin ang salitang pa.
+      </p>
+
+      <p>
+        Dahil hindi nangangahulugang hindi mo alam ngayon ay hindi mo na ito malalaman kailanman.
+      </p>
+
+      <p>
+        At kung sakaling magkamali ka, ayos lang. Ulitin mo. Kung hindi pa rin kaya, subukan mo ulit bukas. Hindi karera ang pagkatuto, at hindi mo kailangang maunang makarating para masabing umuusad ka.
+      </p>
+
+      <p>
+        Minsan, sapat nang malaman mong may isang bagay kang mas naiintindihan ngayon kaysa kahapon.
+      </p>
+
+      <p>
+        Kaya hindi masamang aminin na hindi mo alam ang isang bagay. Ang mas mahalaga ay ang pagkakaroon ng lakas ng loob na magsimula, kahit hindi mo pa alam kung paano ito matatapos.
+      </p>
+
+      <p>
+        Dahil hindi mo kailangang malaman ang lahat para maging mahusay.
+      </p>
+
+      <p class="closing-paragraph">
+        Kailangan mo lang maging handang matuto, isang bagay sa bawat pagkakataon.
+      </p>
+
+    </article>
+
+    <div class="article-end">
+      <p>END OF ARTICLE</p>
+
+      <a class="back-link" href="../literary.html">
+        &larr; BACK TO LITERARY PUBLICATIONS
+      </a>
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+
+  <footer class="site-footer">
+
+    <h2 class="footer-title">artikulo ni gio</h2>
+
+    <p class="footer-subtitle">
+      INDEPENDENT DIGITAL PUBLICATION
+    </p>
+
+    <div class="footer-links">
+      <a href="../index.html">HOME</a>
+      <a href="../about.html">ABOUT THE FOUNDER</a>
+      <a href="../publications.html">PUBLICATIONS</a>
+      <a href="../academic.html">ACADEMIC WORKS</a>
+      <a href="../submissions.html">SUBMISSIONS</a>
+      <a href="../archives.html">ARCHIVES</a>
+      <a href="../contact.html">CONTACT</a>
+    </div>
+
+    <p class="copyright">
+      &copy; <span id="currentYear"></span> artikulo ni gio.
+      All rights reserved.
+    </p>
+
+  </footer>
+
+  <!-- JAVASCRIPT -->
+
+  <script>
+
+    // NAVIGATION MENU
+
+    const menuButton = document.getElementById("menuButton");
+    const menuPanel = document.getElementById("menuPanel");
+
+    menuButton.addEventListener("click", function() {
+
+      const isOpen = menuPanel.classList.toggle("open");
+
+      menuButton.classList.toggle("active", isOpen);
+      menuButton.setAttribute("aria-expanded", isOpen);
+
+      menuButton.setAttribute(
+        "aria-label",
+        isOpen ? "Close navigation menu" : "Open navigation menu"
+      );
+
+    });
+
+    document.querySelectorAll(".menu-links a").forEach(function(link) {
+
+      link.addEventListener("click", function() {
+
+        menuPanel.classList.remove("open");
+        menuButton.classList.remove("active");
+
+        menuButton.setAttribute("aria-expanded", "false");
+        menuButton.setAttribute("aria-label", "Open navigation menu");
+
+      });
+
+    });
+
+    // CURRENT YEAR
+
+    document.getElementById("currentYear").textContent =
+      new Date().getFullYear();
+
+    // NATIVE ARTICLE SHARING
+
+    const shareButton = document.getElementById("shareArticle");
+    const shareStatus = document.getElementById("shareStatus");
+
+    const articleTitle = "HINDI PO AKO MARUNONG N'YAN";
+    const articleUrl = window.location.href;
+
+    shareButton.addEventListener("click", async function() {
+
+      const shareData = {
+        title: articleTitle + " | artikulo ni gio",
+        text: "Read this literary piece by Pelagio Monares Jr.",
+        url: articleUrl
+      };
+
+      shareStatus.textContent = "";
+
+      if (navigator.share) {
+
+        try {
+
+          await navigator.share(shareData);
+
+          shareStatus.textContent = "Thank you for sharing this article!";
+
+        } catch (error) {
+
+          if (error.name !== "AbortError") {
+            shareStatus.textContent =
+              "Unable to open sharing options. Please try again.";
+          }
+
+        }
+
+      } else {
+
+        try {
+
+          await navigator.clipboard.writeText(articleUrl);
+
+          shareStatus.textContent = "ARTICLE LINK COPIED! You can now share it.";
+
+        } catch (error) {
+
+          shareStatus.textContent =
+            "Please copy the article link from your browser address bar.";
+
+        }
+
+      }
+
+    });
+
+  </script>
+
+</body>
+</html>
+
