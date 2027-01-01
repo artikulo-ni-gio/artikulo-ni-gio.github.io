@@ -336,76 +336,10 @@
       line-height: 1.8;
     }
 
-    /* ARTICLE CARDS */
-
     .article-list {
       display: grid;
       grid-template-columns: 1fr;
       gap: 22px;
-    }
-
-    .article-card {
-      background: rgba(255,255,255,0.92);
-      border: 1px solid var(--line);
-      border-top: 4px solid var(--gold);
-      padding: 27px;
-    }
-
-    .article-title {
-      color: var(--navy);
-      font-size: clamp(23px, 3vw, 29px);
-      margin: 10px 0;
-    }
-
-    .article-meta {
-      color: var(--slate);
-      font-size: 14px;
-      margin-bottom: 16px;
-    }
-
-    .article-meta strong {
-      color: var(--charcoal);
-    }
-
-    .article-illustration {
-      width: 100%;
-      max-height: 430px;
-      object-fit: cover;
-      display: block;
-      border: 1px solid var(--line);
-      margin: 15px 0 8px;
-    }
-
-    .illustration-credit {
-      color: var(--slate);
-      font-size: 13px;
-      font-style: italic;
-      margin-bottom: 15px;
-    }
-
-    .article-description {
-      font-size: 15px;
-      color: var(--charcoal);
-      line-height: 1.9;
-      margin: 15px 0 20px;
-      text-align: justify;
-    }
-
-    .read-button {
-      display: inline-block;
-      background: var(--navy);
-      color: var(--ivory);
-      padding: 12px 20px;
-      border-bottom: 3px solid var(--gold);
-      font-size: 13px;
-      font-weight: bold;
-      letter-spacing: 0.4px;
-      transition: 0.2s;
-    }
-
-    .read-button:hover {
-      background: #203D60;
-      transform: translateY(-2px);
     }
 
     .empty-message {
@@ -549,14 +483,6 @@
       .category-banner {
         padding: 24px;
       }
-
-      .article-card {
-        padding: 20px;
-      }
-
-      .article-description {
-        text-align: left;
-      }
     }
 
     @media (max-width: 380px) {
@@ -628,9 +554,9 @@
 
   <main>
 
-    <!-- CATEGORY LANDING PAGE -->
-
     <section class="section" id="categories">
+
+      <!-- PUBLICATION CATEGORY HOME -->
 
       <div id="categoryHome">
 
@@ -664,7 +590,9 @@
             <span class="category-arrow">EXPLORE OPINION &rarr;</span>
           </a>
 
-          <a class="category-card" href="publications.html?category=literary">
+          <!-- LITERARY NOW HAS ITS OWN PAGE -->
+
+          <a class="category-card" href="literary.html">
             <span class="category-number">03 / PUBLICATION CATEGORY</span>
             <h3>Literary</h3>
             <p>
@@ -719,7 +647,7 @@
 
       </div>
 
-      <!-- CATEGORY ARTICLE LISTING -->
+      <!-- TEMPORARY LISTING FOR THE OTHER FIVE CATEGORIES -->
 
       <div id="categoryListing" hidden>
 
@@ -728,7 +656,7 @@
         </a>
 
         <div class="category-banner">
-          <h2 id="categoryTitle">News</h2>
+          <h2 id="categoryTitle">Category</h2>
           <p id="categoryDescription">
             Browse published articles in this category.
           </p>
@@ -738,10 +666,10 @@
 
         <p class="section-description">
           Explore the articles published under this category.
-          Select an article to read its complete content.
+          Published works will be added here.
         </p>
 
-        <div class="article-list" id="articleList">
+        <div class="article-list">
 
           <div class="empty-message">
             <strong>No articles have been listed in this category yet.</strong>
@@ -822,7 +750,7 @@
 
     });
 
-    // PUBLICATION CATEGORIES
+    // TEMPORARY CATEGORY DISPLAY FOR OTHER CATEGORIES
 
     const categories = {
 
@@ -836,12 +764,6 @@
         title: "Opinion",
         description:
           "Commentaries, personal viewpoints, arguments, and perspectives on relevant issues and discussions."
-      },
-
-      literary: {
-        title: "Literary",
-        description:
-          "Creative expressions, literary compositions, and written works that explore imagination and experience."
       },
 
       features: {
@@ -864,22 +786,6 @@
 
     };
 
-    // ARTICLE DATABASE
-    // Add actual published articles here when ready.
-
-    const articles = {
-
-      news: [],
-      opinion: [],
-      literary: [],
-      features: [],
-      documentary: [],
-      specialized: []
-
-    };
-
-    // DISPLAY SELECTED CATEGORY
-
     const params = new URLSearchParams(window.location.search);
     const selectedCategory = params.get("category");
 
@@ -900,72 +806,6 @@
         category.description;
 
       document.title = category.title + " | artikulo ni gio";
-
-      const articleList = document.getElementById("articleList");
-      const categoryArticles = articles[selectedCategory];
-
-      if (categoryArticles && categoryArticles.length > 0) {
-
-        articleList.innerHTML = "";
-
-        categoryArticles.forEach(function(article) {
-
-          const card = document.createElement("article");
-          card.className = "article-card";
-
-          const tag = document.createElement("span");
-          tag.className = "content-tag";
-          tag.textContent = category.title;
-          card.appendChild(tag);
-
-          const title = document.createElement("h3");
-          title.className = "article-title";
-          title.textContent = article.title;
-          card.appendChild(title);
-
-          const meta = document.createElement("p");
-          meta.className = "article-meta";
-          meta.innerHTML =
-            "<strong>Author:</strong> " + article.author +
-            " &nbsp; | &nbsp; <strong>Date:</strong> " + article.date;
-          card.appendChild(meta);
-
-          if (article.illustration) {
-
-            const illustration = document.createElement("img");
-            illustration.className = "article-illustration";
-            illustration.src = article.illustration;
-            illustration.alt = article.illustrationAlt || "Article illustration";
-            card.appendChild(illustration);
-
-            const credit = document.createElement("p");
-            credit.className = "illustration-credit";
-            credit.textContent =
-              "Illustrator: " + (article.illustrator || "Not specified");
-            card.appendChild(credit);
-
-          }
-
-          if (article.description) {
-
-            const description = document.createElement("p");
-            description.className = "article-description";
-            description.textContent = article.description;
-            card.appendChild(description);
-
-          }
-
-          const readLink = document.createElement("a");
-          readLink.className = "read-button";
-          readLink.href = article.url;
-          readLink.textContent = "READ FULL ARTICLE →";
-          card.appendChild(readLink);
-
-          articleList.appendChild(card);
-
-        });
-
-      }
 
     } else if (selectedCategory) {
 
@@ -988,4 +828,3 @@
 
 </body>
 </html>
-
