@@ -1,1 +1,670 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#142B4A">
+  <meta name="description" content="Ngayong 2027 Naman, Lord — a literary reflection by Pelagio Y. Monares Jr.">
+  <title>Ngayong 2027 Naman, Lord | artikulo ni gio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --navy: #142B4A;
+      --ivory: #F5F1E8;
+      --gold: #C5A66A;
+      --slate: #64748B;
+      --charcoal: #252B33;
+      --white: #FFFFFF;
+      --line: #DED8CC;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 100px;
+    }
+
+    body {
+      font-family: "League Spartan", sans-serif;
+      color: var(--charcoal);
+      background: var(--ivory);
+      font-size: 18px;
+      line-height: 1.8;
+      min-height: 100vh;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image: url("../watermark.png");
+      background-position: center;
+      background-size: cover;
+      background-repeat: no-repeat;
+      opacity: 0.10;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: "League Spartan", sans-serif;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    /* HEADER */
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(245,241,232,0.98);
+      border-bottom: 3px solid var(--gold);
+      box-shadow: 0 3px 15px rgba(20,43,74,0.08);
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: auto;
+      padding: 12px 25px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      width: 190px;
+      max-height: 75px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .menu-button {
+      width: 50px;
+      height: 48px;
+      border: 1px solid var(--navy);
+      border-radius: 5px;
+      background: var(--navy);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      padding: 9px;
+    }
+
+    .menu-button span {
+      width: 26px;
+      height: 3px;
+      background: var(--ivory);
+      border-radius: 3px;
+      transition: 0.25s;
+    }
+
+    .menu-button.active span:nth-child(1) {
+      transform: translateY(9px) rotate(45deg);
+    }
+
+    .menu-button.active span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .menu-button.active span:nth-child(3) {
+      transform: translateY(-9px) rotate(-45deg);
+    }
+
+    .menu-panel {
+      display: none;
+      background: var(--navy);
+      padding: 18px 24px 25px;
+      border-top: 1px solid rgba(197,166,106,0.5);
+    }
+
+    .menu-panel.open {
+      display: block;
+    }
+
+    .menu-links {
+      max-width: 1150px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .menu-links a {
+      color: var(--ivory);
+      padding: 14px;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      border-bottom: 1px solid rgba(197,166,106,0.3);
+      transition: 0.2s;
+    }
+
+    .menu-links a:hover {
+      color: var(--gold);
+      background: rgba(255,255,255,0.05);
+    }
+
+    /* BANNER */
+
+    .hero {
+      max-width: 1250px;
+      margin: 28px auto 0;
+      padding: 0 22px;
+    }
+
+    .banner {
+      width: 100%;
+      display: block;
+      aspect-ratio: 3 / 1;
+      object-fit: cover;
+      border: 1px solid var(--gold);
+    }
+
+    .publication-label {
+      text-align: center;
+      margin: 18px 0 20px;
+      color: var(--navy);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 3px;
+    }
+
+    /* ARTICLE HEADER */
+
+    main {
+      max-width: 1000px;
+      margin: auto;
+      padding: 0 25px 70px;
+    }
+
+    .article-header {
+      text-align: center;
+      padding: 30px 20px 35px;
+    }
+
+    .article-category {
+      color: var(--gold);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .article-title {
+      color: var(--navy);
+      font-size: clamp(38px, 6vw, 64px);
+      font-weight: 800;
+      line-height: 1.08;
+      max-width: 900px;
+      margin: auto;
+      text-transform: uppercase;
+    }
+
+    .gold-line {
+      width: 90px;
+      height: 3px;
+      background: var(--gold);
+      margin: 25px auto;
+    }
+
+    .article-byline {
+      color: var(--slate);
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    .article-byline .author {
+      color: var(--navy);
+      font-weight: 800;
+    }
+
+    .article-date {
+      margin-top: 8px;
+      color: var(--slate);
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    /* ARTICLE ILLUSTRATION */
+
+    .illustration-section {
+      max-width: 850px;
+      margin: 15px auto 45px;
+    }
+
+    .article-illustration {
+      width: 100%;
+      display: block;
+      max-height: 650px;
+      object-fit: contain;
+      background: rgba(255,255,255,0.65);
+      border: 1px solid var(--line);
+    }
+
+    .illustration-credit {
+      text-align: right;
+      color: var(--slate);
+      font-size: 13px;
+      font-weight: 500;
+      margin-top: 10px;
+    }
+
+    .illustration-credit strong {
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    /* ARTICLE BODY */
+
+    .article-content {
+      max-width: 780px;
+      margin: auto;
+      padding-top: 35px;
+      border-top: 1px solid var(--line);
+    }
+
+    .article-content p {
+      font-family: "League Spartan", sans-serif;
+      color: var(--charcoal);
+      font-size: 20px;
+      font-weight: 400;
+      line-height: 1.9;
+      letter-spacing: 0.1px;
+      margin-bottom: 27px;
+      text-align: justify;
+    }
+
+    .article-content .opening-paragraph {
+      font-weight: 500;
+    }
+
+    .article-content .closing-paragraph {
+      margin-bottom: 0;
+    }
+
+    /* ARTICLE END */
+
+    .article-end {
+      max-width: 780px;
+      margin: 45px auto 0;
+      padding-top: 25px;
+      border-top: 1px solid var(--line);
+      text-align: center;
+    }
+
+    .article-end p {
+      color: var(--gold);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 3px;
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-top: 30px;
+      color: var(--navy);
+      font-size: 14px;
+      font-weight: 700;
+      border-bottom: 1px solid var(--gold);
+      padding-bottom: 5px;
+      transition: 0.2s;
+    }
+
+    .back-link:hover {
+      color: var(--gold);
+    }
+
+    /* FOOTER */
+
+    .site-footer {
+      background: var(--navy);
+      color: var(--ivory);
+      padding: 40px 22px;
+      text-align: center;
+      border-top: 4px solid var(--gold);
+    }
+
+    .footer-title {
+      font-size: 29px;
+      margin-bottom: 5px;
+    }
+
+    .footer-subtitle {
+      color: var(--gold);
+      font-size: 12px;
+      letter-spacing: 2px;
+      margin-bottom: 20px;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin-bottom: 22px;
+    }
+
+    .footer-links a {
+      font-size: 13px;
+      color: var(--ivory);
+    }
+
+    .footer-links a:hover {
+      color: var(--gold);
+    }
+
+    .copyright {
+      font-size: 13px;
+      color: #B9C4D0;
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 750px) {
+      body {
+        font-size: 16px;
+      }
+
+      .header-inner {
+        padding: 10px 15px;
+      }
+
+      .logo {
+        width: 160px;
+        max-height: 65px;
+      }
+
+      .menu-links {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .hero {
+        padding: 0 12px;
+        margin-top: 15px;
+      }
+
+      .banner {
+        aspect-ratio: 2.2 / 1;
+      }
+
+      main {
+        padding-left: 17px;
+        padding-right: 17px;
+      }
+
+      .article-header {
+        padding: 25px 8px 25px;
+      }
+
+      .article-title {
+        font-size: clamp(35px, 9vw, 48px);
+      }
+
+      .article-byline {
+        font-size: 13px;
+        line-height: 1.7;
+      }
+
+      .illustration-section {
+        margin: 10px auto 35px;
+      }
+
+      .article-content {
+        padding-top: 27px;
+      }
+
+      .article-content p {
+        font-size: 18px;
+        line-height: 1.85;
+        text-align: left;
+        margin-bottom: 23px;
+      }
+
+      .illustration-credit {
+        font-size: 12px;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .menu-links {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+
+  <header class="site-header">
+    <div class="header-inner">
+
+      <a href="../index.html" aria-label="artikulo ni gio home">
+        <img class="logo" src="../logo.png" alt="artikulo ni gio logo">
+      </a>
+
+      <button class="menu-button" id="menuButton"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="menuPanel">
+
+        <span></span>
+        <span></span>
+        <span></span>
+
+      </button>
+    </div>
+
+    <nav class="menu-panel" id="menuPanel">
+      <div class="menu-links">
+        <a href="../index.html">HOME</a>
+        <a href="../about.html">ABOUT THE FOUNDER</a>
+        <a href="../publications.html">PUBLICATIONS</a>
+        <a href="../academic.html">ACADEMIC WORKS &amp; ANALYSES</a>
+        <a href="../submissions.html">SUBMISSIONS</a>
+        <a href="../archives.html">ARCHIVES</a>
+        <a href="../contact.html">CONTACT</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- BANNER -->
+
+  <section class="hero">
+    <img class="banner" src="../banner.png"
+      alt="artikulo ni gio independent digital publication banner">
+
+    <div class="publication-label">
+      INDEPENDENT DIGITAL PUBLICATION
+    </div>
+  </section>
+
+  <!-- ARTICLE -->
+
+  <main>
+
+    <header class="article-header">
+
+      <p class="article-category">LITERARY</p>
+
+      <h1 class="article-title">
+        NGAYONG 2027 NAMAN, LORD
+      </h1>
+
+      <div class="gold-line"></div>
+
+      <p class="article-byline">
+        <span class="author">PELAGIO Y. MONARES JR.</span>
+        &nbsp; | &nbsp;
+        JANUARY 1, 2027
+      </p>
+
+    </header>
+
+    <!-- ILLUSTRATION -->
+
+    <section class="illustration-section">
+
+      <img
+        class="article-illustration"
+        src="../ngayong-2027-naman-lord.png"
+        alt="Illustration for Ngayong 2027 Naman, Lord">
+
+      <p class="illustration-credit">
+        Illustration by <strong>DAVE GARCILLANO</strong>
+      </p>
+
+    </section>
+
+    <!-- FULL ARTICLE -->
+
+    <article class="article-content">
+
+      <p class="opening-paragraph">
+        May kakaibang katahimikan sa pagsapit ng hatinggabi, tila ba ang buong daigdig ay sandaling huminto upang magpaalam sa mga araw na lumipas at salubungin ang mga pangakong hindi pa nasusulat, at sa gitna ng ingay ng mga paputok, yakapan, at pagbibilang ng mga segundo, isang payak na panalangin ang marahang namutawi sa aking mga labi: Salamat, Panginoon, sapagkat nakarating pa ako.
+      </p>
+
+      <p>
+        Kung tutuusin, hindi naman naging palasyo ng magagandang pangyayari ang 2026; may mga umagang bumangon akong hindi alam kung saan magsisimula, mga gabing kinailangan kong kausapin ang sarili upang hindi panghinaan, mga pangarap na tila ba inilagay muna sa kabilang dulo ng paghihintay, at mga pagkakataong ang tanging nagawa ko ay huminga nang malalim at sabihing, “Sige pa, kaya pa.”
+      </p>
+
+      <p>
+        May mga bagay akong nawala, mga pagkakataong hindi napasaakin, mga panalanging tila naglakbay nang napakalayo bago makarating sa langit, ngunit sa lahat ng pagkakataong akala ko'y wala nang natitira sa akin, naroon Ka—hindi laging sa anyong inaasahan ko, kundi sa mga munting himalang madalas kong hindi napapansin.
+      </p>
+
+      <p>
+        Sapagkat marahil, ang pinakamagandang bahagi ng nakaraang taon ay hindi ang mga bagay na natanggap ko, kundi ang mga panganib na hindi ko namalayang nalampasan, ang mga pasyang hindi ko naituloy dahil may mas mabuting landas palang nakalaan, at ang mga araw na muntik ko nang tawaging pagkatalo ngunit ginawa Mong panibagong pagkakataong bumangon.
+      </p>
+
+      <p>
+        At kung may nais akong iwan sa nakaraang taon, iyon ay ang bersiyon kong takot sumubok, nagmamadaling makarating, at kung minsan ay nakakalimot magpasalamat dahil sa sobrang pag-aalala sa mga bagay na wala pa; sapagkat hindi pala lahat ng mabagal ay nahuhuli, hindi lahat ng nawawala ay pagkakait, at hindi lahat ng paghihintay ay nangangahulugang nakalimutan na.
+      </p>
+
+      <p>
+        Ngayon, narito na naman ako sa panibagong pahina ng buhay, dala ang mga pangarap na hindi pa nagkakatawang-kamay, mga tanong na wala pang kasagutan, at pananampalatayang bagaman ilang ulit nang sinubok ng panahon ay patuloy pa ring kumakapit sa Iyong mga pangako.
+      </p>
+
+      <p>
+        Ngayong 2027 naman, Panginoon, sana'y ang mga pintong matagal kong kinakatok ay bumukas na, ang mga binhing matagal kong itinatanim ay mamunga na, at ang mga pangarap na ilang ulit kong ipinagkatiwala sa Iyo ay unti-unti ko nang masaksihan, hindi upang ipagmalaki ang aking narating, kundi upang maipagdiwang ang Iyong kabutihan.
+      </p>
+
+      <p>
+        Nawa'y sa bawat hakbang na aking tahakin ay huwag akong maunang magreklamo bago matutong magpasalamat, huwag akong magmadali bago matutong magtiwala, at huwag akong matakot sa dilim sapagkat alam kong maging sa gabing walang tala, may liwanag Kang nakalaan; kung kahapon ay Iyong iningatan, bukas man ay Iyong sasamahan.
+      </p>
+
+      <p>
+        Hindi ko hinihiling na alisin Mo ang lahat ng unos, sapagkat nais ko ring matutong tumibay sa gitna ng ulan; hindi ko hinihiling na maging madali ang bawat laban, sapagkat nais kong makilala ang lakas na nagmumula sa pananampalataya, at hindi ko hinihiling na ibigay Mo ang lahat ng aking gusto, sapagkat higit sa aking mga kahilingan ay ang Iyong kaloobang nais kong masunod.
+      </p>
+
+      <p class="closing-paragraph">
+        Kaya, Panginoon, kung noong 2026 ay hinawakan Mo ang aking kamay upang hindi ako tuluyang maligaw, ngayong 2027 naman ay samahan Mo akong tahakin ang mga landas na hindi ko pa nakikita; sapagkat hindi ko man alam kung anong mga kuwento ang naghihintay sa mga susunod na pahina, panatag akong ang May-akda ng aking buhay ay hindi kailanman nagkukulang sa paglikha ng mga dahilang dapat ipagpasalamat—at sa panibagong taong ito, muli akong magsisimula, hindi dahil alam ko ang lahat ng mangyayari, kundi dahil kilala ko ang Diyos na kasama kong haharap sa mga ito.
+      </p>
+
+    </article>
+
+    <div class="article-end">
+      <p>END OF ARTICLE</p>
+
+      <a class="back-link" href="../literary.html">
+        &larr; BACK TO LITERARY PUBLICATIONS
+      </a>
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+
+  <footer class="site-footer">
+
+    <h2 class="footer-title">artikulo ni gio</h2>
+
+    <p class="footer-subtitle">
+      INDEPENDENT DIGITAL PUBLICATION
+    </p>
+
+    <div class="footer-links">
+      <a href="../index.html">HOME</a>
+      <a href="../about.html">ABOUT THE FOUNDER</a>
+      <a href="../publications.html">PUBLICATIONS</a>
+      <a href="../academic.html">ACADEMIC WORKS</a>
+      <a href="../submissions.html">SUBMISSIONS</a>
+      <a href="../archives.html">ARCHIVES</a>
+      <a href="../contact.html">CONTACT</a>
+    </div>
+
+    <p class="copyright">
+      &copy; <span id="currentYear"></span> artikulo ni gio.
+      All rights reserved.
+    </p>
+
+  </footer>
+
+  <!-- JAVASCRIPT -->
+
+  <script>
+
+    const menuButton = document.getElementById("menuButton");
+    const menuPanel = document.getElementById("menuPanel");
+
+    menuButton.addEventListener("click", function() {
+
+      const isOpen = menuPanel.classList.toggle("open");
+
+      menuButton.classList.toggle("active", isOpen);
+      menuButton.setAttribute("aria-expanded", isOpen);
+
+      menuButton.setAttribute(
+        "aria-label",
+        isOpen ? "Close navigation menu" : "Open navigation menu"
+      );
+
+    });
+
+    document.querySelectorAll(".menu-links a").forEach(function(link) {
+
+      link.addEventListener("click", function() {
+
+        menuPanel.classList.remove("open");
+        menuButton.classList.remove("active");
+
+        menuButton.setAttribute("aria-expanded", "false");
+        menuButton.setAttribute("aria-label", "Open navigation menu");
+
+      });
+
+    });
+
+    document.getElementById("currentYear").textContent =
+      new Date().getFullYear();
+
+  </script>
+
+</body>
+</html>
+
