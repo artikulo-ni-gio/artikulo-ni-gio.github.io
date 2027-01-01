@@ -243,11 +243,55 @@
       font-weight: 800;
     }
 
-    .article-date {
-      margin-top: 8px;
-      color: var(--slate);
+    /* SHARE BUTTON */
+
+    .share-area {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      margin: 22px auto 0;
+    }
+
+    .share-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 12px 23px;
+      background: var(--navy);
+      color: var(--ivory);
+      border: 1px solid var(--navy);
+      border-radius: 4px;
+      font-family: "League Spartan", sans-serif;
       font-size: 14px;
-      font-weight: 500;
+      font-weight: 700;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s, border-color 0.2s;
+    }
+
+    .share-button:hover {
+      background: var(--gold);
+      color: var(--navy);
+      border-color: var(--gold);
+    }
+
+    .share-button:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 4px;
+    }
+
+    .share-button svg {
+      flex-shrink: 0;
+    }
+
+    .share-status {
+      min-height: 20px;
+      color: var(--slate);
+      font-size: 13px;
+      font-weight: 600;
+      text-align: center;
     }
 
     /* ARTICLE ILLUSTRATION */
@@ -448,6 +492,11 @@
       .illustration-credit {
         font-size: 12px;
       }
+
+      .share-button {
+        width: auto;
+        min-width: 175px;
+      }
     }
 
     @media (max-width: 380px) {
@@ -524,6 +573,36 @@
         &nbsp; | &nbsp;
         JANUARY 1, 2027
       </p>
+
+      <!-- SHARE ARTICLE BUTTON -->
+
+      <div class="share-area">
+
+        <button class="share-button" id="shareArticle"
+          type="button" aria-label="Share this article">
+
+          <svg xmlns="http://www.w3.org/2000/svg"
+            width="19" height="19" viewBox="0 0 24 24"
+            fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+
+            <circle cx="18" cy="5" r="3"></circle>
+            <circle cx="6" cy="12" r="3"></circle>
+            <circle cx="18" cy="19" r="3"></circle>
+            <path d="m8.6 13.5 6.8 4"></path>
+            <path d="m15.4 6.5-6.8 4"></path>
+
+          </svg>
+
+          SHARE ARTICLE
+
+        </button>
+
+        <p class="share-status" id="shareStatus"
+          role="status" aria-live="polite"></p>
+
+      </div>
 
     </header>
 
@@ -629,6 +708,8 @@
 
   <script>
 
+    // NAVIGATION MENU
+
     const menuButton = document.getElementById("menuButton");
     const menuPanel = document.getElementById("menuPanel");
 
@@ -660,11 +741,66 @@
 
     });
 
+    // CURRENT YEAR
+
     document.getElementById("currentYear").textContent =
       new Date().getFullYear();
+
+    // NATIVE ARTICLE SHARING
+
+    const shareButton = document.getElementById("shareArticle");
+    const shareStatus = document.getElementById("shareStatus");
+
+    const articleTitle = "NGAYONG 2027 NAMAN, LORD";
+    const articleUrl = window.location.href;
+
+    shareButton.addEventListener("click", async function() {
+
+      const shareData = {
+        title: articleTitle + " | artikulo ni gio",
+        text: "Read this literary reflection by Pelagio Y. Monares Jr.",
+        url: articleUrl
+      };
+
+      shareStatus.textContent = "";
+
+      if (navigator.share) {
+
+        try {
+
+          await navigator.share(shareData);
+
+          shareStatus.textContent = "Thank you for sharing this article!";
+
+        } catch (error) {
+
+          if (error.name !== "AbortError") {
+            shareStatus.textContent =
+              "Unable to open sharing options. Please try again.";
+          }
+
+        }
+
+      } else {
+
+        try {
+
+          await navigator.clipboard.writeText(articleUrl);
+
+          shareStatus.textContent = "ARTICLE LINK COPIED! You can now share it.";
+
+        } catch (error) {
+
+          shareStatus.textContent =
+            "Please copy the article link from your browser address bar.";
+
+        }
+
+      }
+
+    });
 
   </script>
 
 </body>
 </html>
-
