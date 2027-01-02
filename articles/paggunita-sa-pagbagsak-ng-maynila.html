@@ -1,1 +1,904 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#142B4A">
+  <meta name="description" content="Paggunita sa Pagbagsak ng Maynila (1942) — a documentary article by Pelagio Monares Jr.">
+  <title>Paggunita sa Pagbagsak ng Maynila (1942) | artikulo ni gio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --navy: #142B4A;
+      --ivory: #F5F1E8;
+      --gold: #C5A66A;
+      --slate: #64748B;
+      --charcoal: #252B33;
+      --white: #FFFFFF;
+      --line: #DED8CC;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 100px;
+    }
+
+    body {
+      font-family: "League Spartan", sans-serif;
+      color: var(--charcoal);
+      background: var(--ivory);
+      font-size: 18px;
+      line-height: 1.8;
+      min-height: 100vh;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image: url("../watermark.png");
+      background-position: center;
+      background-size: cover;
+      background-repeat: no-repeat;
+      opacity: 0.10;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: "League Spartan", sans-serif;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    /* HEADER */
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(245,241,232,0.98);
+      border-bottom: 3px solid var(--gold);
+      box-shadow: 0 3px 15px rgba(20,43,74,0.08);
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: auto;
+      padding: 12px 25px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      width: 190px;
+      max-height: 75px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .menu-button {
+      width: 50px;
+      height: 48px;
+      border: 1px solid var(--navy);
+      border-radius: 5px;
+      background: var(--navy);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      padding: 9px;
+    }
+
+    .menu-button span {
+      width: 26px;
+      height: 3px;
+      background: var(--ivory);
+      border-radius: 3px;
+      transition: 0.25s;
+    }
+
+    .menu-button.active span:nth-child(1) {
+      transform: translateY(9px) rotate(45deg);
+    }
+
+    .menu-button.active span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .menu-button.active span:nth-child(3) {
+      transform: translateY(-9px) rotate(-45deg);
+    }
+
+    .menu-panel {
+      display: none;
+      background: var(--navy);
+      padding: 18px 24px 25px;
+      border-top: 1px solid rgba(197,166,106,0.5);
+    }
+
+    .menu-panel.open {
+      display: block;
+    }
+
+    .menu-links {
+      max-width: 1150px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .menu-links a {
+      color: var(--ivory);
+      padding: 14px;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      border-bottom: 1px solid rgba(197,166,106,0.3);
+      transition: 0.2s;
+    }
+
+    .menu-links a:hover {
+      color: var(--gold);
+      background: rgba(255,255,255,0.05);
+    }
+
+    /* BANNER */
+
+    .hero {
+      max-width: 1250px;
+      margin: 28px auto 0;
+      padding: 0 22px;
+    }
+
+    .banner {
+      width: 100%;
+      display: block;
+      aspect-ratio: 3 / 1;
+      object-fit: cover;
+      border: 1px solid var(--gold);
+    }
+
+    .publication-label {
+      text-align: center;
+      margin: 18px 0 20px;
+      color: var(--navy);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 3px;
+    }
+
+    /* ARTICLE HEADER */
+
+    main {
+      max-width: 1000px;
+      margin: auto;
+      padding: 0 25px 70px;
+    }
+
+    .article-header {
+      text-align: center;
+      padding: 30px 20px 35px;
+    }
+
+    .article-category {
+      color: var(--gold);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .article-title {
+      color: var(--navy);
+      font-size: clamp(38px, 6vw, 64px);
+      font-weight: 800;
+      line-height: 1.08;
+      max-width: 900px;
+      margin: auto;
+      text-transform: uppercase;
+    }
+
+    .article-subtitle {
+      max-width: 760px;
+      margin: 16px auto 0;
+      color: var(--slate);
+      font-size: 18px;
+      font-weight: 500;
+      line-height: 1.6;
+    }
+
+    .gold-line {
+      width: 90px;
+      height: 3px;
+      background: var(--gold);
+      margin: 25px auto;
+    }
+
+    .article-byline {
+      color: var(--slate);
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    .article-byline .author {
+      color: var(--navy);
+      font-weight: 800;
+    }
+
+    /* SHARE BUTTON */
+
+    .share-area {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      margin: 22px auto 0;
+    }
+
+    .share-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 12px 23px;
+      background: var(--navy);
+      color: var(--ivory);
+      border: 1px solid var(--navy);
+      border-radius: 4px;
+      font-family: "League Spartan", sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s, border-color 0.2s;
+    }
+
+    .share-button:hover {
+      background: var(--gold);
+      color: var(--navy);
+      border-color: var(--gold);
+    }
+
+    .share-button:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 4px;
+    }
+
+    .share-button svg {
+      flex-shrink: 0;
+    }
+
+    .share-status {
+      min-height: 20px;
+      color: var(--slate);
+      font-size: 13px;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    /* ARTICLE ILLUSTRATION */
+
+    .illustration-section {
+      max-width: 850px;
+      margin: 15px auto 45px;
+    }
+
+    .article-illustration {
+      width: 100%;
+      display: block;
+      max-height: 650px;
+      object-fit: contain;
+      background: rgba(255,255,255,0.65);
+      border: 1px solid var(--line);
+    }
+
+    .illustration-credit {
+      text-align: right;
+      color: var(--slate);
+      font-size: 13px;
+      font-weight: 500;
+      margin-top: 10px;
+    }
+
+    .illustration-credit strong {
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    /* ARTICLE BODY */
+
+    .article-content {
+      max-width: 780px;
+      margin: auto;
+      padding-top: 35px;
+      border-top: 1px solid var(--line);
+    }
+
+    .article-content p {
+      font-family: "League Spartan", sans-serif;
+      color: var(--charcoal);
+      font-size: 20px;
+      font-weight: 400;
+      line-height: 1.9;
+      letter-spacing: 0.1px;
+      margin-bottom: 27px;
+      text-align: justify;
+    }
+
+    .article-content .opening-paragraph {
+      font-weight: 500;
+    }
+
+    .article-content .closing-paragraph {
+      margin-bottom: 0;
+    }
+
+    /* ARTICLE END */
+
+    .article-end {
+      max-width: 780px;
+      margin: 45px auto 0;
+      padding-top: 25px;
+      border-top: 1px solid var(--line);
+      text-align: center;
+    }
+
+    .article-end p {
+      color: var(--gold);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 3px;
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-top: 30px;
+      color: var(--navy);
+      font-size: 14px;
+      font-weight: 700;
+      border-bottom: 1px solid var(--gold);
+      padding-bottom: 5px;
+      transition: 0.2s;
+    }
+
+    .back-link:hover {
+      color: var(--gold);
+    }
+
+    /* FOOTER */
+
+    .site-footer {
+      background: var(--navy);
+      color: var(--ivory);
+      padding: 40px 22px;
+      text-align: center;
+      border-top: 4px solid var(--gold);
+    }
+
+    .footer-title {
+      font-size: 29px;
+      margin-bottom: 5px;
+    }
+
+    .footer-subtitle {
+      color: var(--gold);
+      font-size: 12px;
+      letter-spacing: 2px;
+      margin-bottom: 20px;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin-bottom: 22px;
+    }
+
+    .footer-links a {
+      font-size: 13px;
+      color: var(--ivory);
+    }
+
+    .footer-links a:hover {
+      color: var(--gold);
+    }
+
+    .copyright {
+      font-size: 13px;
+      color: #B9C4D0;
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 750px) {
+      body {
+        font-size: 16px;
+      }
+
+      .header-inner {
+        padding: 10px 15px;
+      }
+
+      .logo {
+        width: 160px;
+        max-height: 65px;
+      }
+
+      .menu-links {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .hero {
+        padding: 0 12px;
+        margin-top: 15px;
+      }
+
+      .banner {
+        aspect-ratio: 2.2 / 1;
+      }
+
+      main {
+        padding-left: 17px;
+        padding-right: 17px;
+      }
+
+      .article-header {
+        padding: 25px 8px 25px;
+      }
+
+      .article-title {
+        font-size: clamp(35px, 9vw, 48px);
+      }
+
+      .article-subtitle {
+        font-size: 16px;
+      }
+
+      .article-byline {
+        font-size: 13px;
+        line-height: 1.7;
+      }
+
+      .illustration-section {
+        margin: 10px auto 35px;
+      }
+
+      .article-content {
+        padding-top: 27px;
+      }
+
+      .article-content p {
+        font-size: 18px;
+        line-height: 1.85;
+        text-align: left;
+        margin-bottom: 23px;
+      }
+
+      .illustration-credit {
+        font-size: 12px;
+      }
+
+      .share-button {
+        width: auto;
+        min-width: 175px;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .menu-links {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+
+  <header class="site-header">
+    <div class="header-inner">
+
+      <a href="../index.html" aria-label="artikulo ni gio home">
+        <img class="logo" src="../logo.png" alt="artikulo ni gio logo">
+      </a>
+
+      <button class="menu-button" id="menuButton"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="menuPanel">
+
+        <span></span>
+        <span></span>
+        <span></span>
+
+      </button>
+    </div>
+
+    <nav class="menu-panel" id="menuPanel">
+      <div class="menu-links">
+        <a href="../index.html">HOME</a>
+        <a href="../about.html">ABOUT THE FOUNDER</a>
+        <a href="../publications.html">PUBLICATIONS</a>
+        <a href="../academic.html">ACADEMIC WORKS &amp; ANALYSES</a>
+        <a href="../submissions.html">SUBMISSIONS</a>
+        <a href="../archives.html">ARCHIVES</a>
+        <a href="../contact.html">CONTACT</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- BANNER -->
+
+  <section class="hero">
+    <img class="banner" src="../banner.png"
+      alt="artikulo ni gio independent digital publication banner">
+
+    <div class="publication-label">
+      INDEPENDENT DIGITAL PUBLICATION
+    </div>
+  </section>
+
+  <!-- ARTICLE -->
+
+  <main>
+
+    <header class="article-header">
+
+      <p class="article-category">DOCUMENTARY</p>
+
+      <h1 class="article-title">
+        PAGGUNITA SA PAGBAGSAK NG MAYNILA (1942)
+      </h1>
+
+      <p class="article-subtitle">
+        Nang mapasakamay ng mga Hapones ang kabisera ng Pilipinas
+      </p>
+
+      <div class="gold-line"></div>
+
+      <p class="article-byline">
+        <span class="author">PELAGIO MONARES JR.</span>
+        &nbsp; | &nbsp;
+        JANUARY 2, 2027
+      </p>
+
+      <!-- SHARE ARTICLE BUTTON -->
+
+      <div class="share-area">
+
+        <button class="share-button" id="shareArticle"
+          type="button" aria-label="Share this article">
+
+          <svg xmlns="http://www.w3.org/2000/svg"
+            width="19" height="19" viewBox="0 0 24 24"
+            fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+
+            <circle cx="18" cy="5" r="3"></circle>
+            <circle cx="6" cy="12" r="3"></circle>
+            <circle cx="18" cy="19" r="3"></circle>
+            <path d="m8.6 13.5 6.8 4"></path>
+            <path d="m15.4 6.5-6.8 4"></path>
+
+          </svg>
+
+          SHARE ARTICLE
+
+        </button>
+
+        <p class="share-status" id="shareStatus"
+          role="status" aria-live="polite"></p>
+
+      </div>
+
+    </header>
+
+    <!-- ILLUSTRATION -->
+
+    <section class="illustration-section">
+
+      <img
+        class="article-illustration"
+        src="../third.png"
+        alt="Illustration for Paggunita sa Pagbagsak ng Maynila (1942)">
+
+      <p class="illustration-credit">
+        Illustration for <strong>PAGGUNITA SA PAGBAGSAK NG MAYNILA</strong>
+      </p>
+
+    </section>
+
+    <!-- FULL ARTICLE -->
+
+    <article class="article-content">
+
+      <p class="opening-paragraph">
+        May mga pangyayaring hindi natatapos sa araw kung kailan ito naganap. Kahit lumipas ang maraming taon, nananatili ang mga ito sa mga pahina ng kasaysayan bilang paalala ng mga panahong sinubok ang buhay, kalayaan, at kinabukasan ng isang bansa.
+      </p>
+
+      <p>
+        Isa sa mga pangyayaring ito ang pagbagsak ng Maynila noong Enero 2, 1942. Sa araw na ito, tuluyang nakapasok at nasakop ng mga puwersang Hapones ang kabisera ng Pilipinas sa gitna ng Ikalawang Digmaang Pandaigdig. Hindi lamang ito nangangahulugan ng pagkawala ng kontrol sa isang mahalagang lungsod. Nagmarka rin ito ng pagsisimula ng panibagong yugto ng pananakop, kung saan nagbago ang pamamahala sa kabisera at ang pang-araw-araw na buhay ng mga mamamayang naninirahan dito.
+      </p>
+
+      <p>
+        Ngunit bago tuluyang mapasakamay ng mga Hapones ang Maynila, dumaan muna ang lungsod sa ilang araw ng matinding pangamba at kaguluhan. Upang maunawaan ang kahalagahan ng Enero 2, kailangang balikan ang mga pangyayaring nagdala sa kabisera sa isa sa pinakamabibigat na yugto ng kasaysayan nito.
+      </p>
+
+      <p>
+        Noong Disyembre 1941, nagsimula ang malawakang paglusob ng Japan sa Pilipinas. Bahagi ito ng pagpapalawak ng kapangyarihang militar ng Japan sa Asya at Pasipiko. Dumating sa Golpo ng Lingayen noong Disyembre 24, 1941 si Heneral Masaharu Homma, pinuno ng ika-14 na Hukbong Hapones, upang pangunahan ang pagsalakay sa bansa. Mula sa iba't ibang baybayin ng Luzon, nagsimulang sumulong ang mga puwersang Hapones patungo sa Maynila at iba pang mahahalagang lugar. Dumating din ang kanilang mga sundalo sa iba't ibang bahagi ng Visayas at Mindanao.
+      </p>
+
+      <p>
+        Sinubukan ng mga sundalong Pilipino at Amerikano na pigilan ang paglusob. Gayunman, hindi naging madali ang kanilang pagtatanggol dahil sa kakulangan sa pagsasanay at kagamitang militar. Habang patuloy na sumusulong ang mga Hapones, nagsimula silang magtatag ng mga base at paliparan upang mapalakas ang kanilang operasyon. Unti-unting lumalapit ang digmaan sa kabisera, at kasabay nito ang pagtaas ng panganib sa mga mamamayang naninirahan sa lungsod (National Historical Commission of the Philippines [NHCP], 2021).
+      </p>
+
+      <p>
+        Sa panahong iyon, mahalaga ang papel ng Maynila sa pamamahala ng bansa. Dito matatagpuan ang mga pangunahing tanggapan ng pamahalaang Komonwelt, mga bangko, paaralan, ospital, daungan, at iba pang institusyong mahalaga sa ekonomiya at lipunan. Dahil dito, ang posibleng pagkasira ng lungsod ay hindi lamang magiging pagkawala ng mga gusali at imprastraktura. Maaari rin nitong maapektuhan ang libo-libong buhay at ang pagpapatakbo ng pamahalaan.
+      </p>
+
+      <p>
+        Habang papalapit ang mga puwersang Hapones, lalong naging mahalaga ang pagprotekta sa lungsod. Noong Disyembre 26, 1941, idineklara ang Maynila bilang isang Open City. Sa simpleng paliwanag, ang isang lungsod na idineklarang Open City ay hindi na dapat gawing lugar ng labanan o pagtatanggol ng militar. Layunin ng hakbang na ito na maiwasan ang higit pang pagkasira ng kabisera at mabawasan ang panganib sa mga sibilyang naninirahan dito.
+      </p>
+
+      <p>
+        Kasabay ng deklarasyon, iniwan ng pamahalaang Komonwelt at ng mga sundalong Amerikano ang Maynila at nagtungo sa Corregidor. Bahagi ito ng kanilang estratehiya upang maipagpatuloy ang pagtatanggol sa bansa mula sa iba pang lugar. Sa halip na gawing pangunahing lugar ng labanan ang kabisera, sinikap nilang ilayo rito ang mga puwersang militar.
+      </p>
+
+      <p>
+        Gayunman, hindi nangangahulugan ang deklarasyong ito na tuluyan nang naging ligtas ang Maynila. Ayon sa NHCP, nagpatuloy pa rin ang pambobomba ng mga Hapones sa lungsod kahit na naideklara na itong Open City. Nagkaroon ng mga sunog at pagkasira sa iba't ibang bahagi nito. Ang dating maayos at abalang kabisera ay unti-unting nagbago dahil sa pinsalang dulot ng digmaan. Sa halip na makaiwas sa lahat ng panganib, nanatili ang mga mamamayan sa gitna ng isang sitwasyong hindi tiyak ang kanilang kaligtasan.
+      </p>
+
+      <p>
+        Pagsapit ng Bagong Taon, lalong lumapit sa Maynila ang mga puwersang Hapones. Ayon sa tala ni Louis Morton sa The Fall of the Philippines, noong Enero 1, 1942, nasa malapit nang bahagi ng kabisera ang mga puwersang nagmumula sa hilaga at timog. May mga plano nang pag-usapan ang mga pinunong Hapones kung paano nila papasukin at sasakupin ang lungsod.
+      </p>
+
+      <p>
+        Noong araw ding iyon, naglabas ng pabatid ang isang pahayagan na nagsasabing malapit nang makapasok ang mga Hapones sa Maynila. Pinayuhan ang mga residente na manatili muna sa kanilang mga tahanan at maghintay ng karagdagang tagubilin mula sa mga awtoridad. Para sa mga mamamayan, nangangahulugan ito ng panibagong paghihintay sa gitna ng digmaan. Ang dating normal na pagdiriwang ng Bagong Taon ay napalitan ng pangamba sa kung ano ang maaaring mangyari sa mga susunod na araw.
+      </p>
+
+      <p>
+        At dumating ang Enero 2, 1942.
+      </p>
+
+      <p>
+        Sa araw na ito, nagsimulang pumasok sa Maynila ang mga puwersang Hapones mula sa hilaga at timog. Bandang alas-5:45 ng hapon, tuluyan nang nakapasok sa lungsod ang kanilang mga sundalo. Pinangunahan ni Major General Koichi Abe ang isang pangkat mula sa hilagang bahagi, habang may iba pang puwersang pumasok mula sa timog. Hindi lamang basta pagpasok sa kabisera ang kanilang ginawa. Nagsimula rin silang maglagay ng mga guwardiya sa mahahalagang lugar at magpatupad ng mga hakbang upang makontrol ang lungsod.
+      </p>
+
+      <p>
+        Inilarawan ni Morton na naglagay ang mga opisyal at tagapagsalin ng mga Hapones ng mga mesa sa mahahalagang sangandaan upang suriin ang mga taong dumaraan. Inutusan din ang mga mamamayang Amerikano at British na manatili sa kanilang mga tahanan habang hinihintay ang kanilang pagpaparehistro at pagsusuri. Sa mga sumunod na oras, patuloy na dumating ang mga sasakyang militar na nagdala ng karagdagang mga sundalo at kagamitan.
+      </p>
+
+      <p>
+        Ginamit din ng mga puwersang Hapones ang ilang pribadong hotel at pampublikong gusali bilang pansamantalang tuluyan ng kanilang mga sundalo. Pinasok nila ang ilang gusaling pang-edukasyon, kabilang ang mga gusali ng Unibersidad ng Pilipinas. Ang mga dating lugar na ginagamit para sa pag-aaral at iba pang gawaing sibilyan ay napasailalim na rin sa pangangailangan ng militar.
+      </p>
+
+      <p>
+        Sa mga sumunod na araw, lalong naging malinaw ang pagbabago sa pamumuhay sa lungsod. Naging bahagi ng bagong kalagayan ang mga watawat ng Japan at iba pang bansang kaalyado nito na makikita sa ilang sasakyan at lugar sa Maynila. Isinara rin ang mga bangko at pansamantalang itinigil ang paglalathala ng mga pahayagan bago muling nagpatuloy sa ilalim ng kontrol ng mga Hapones.
+      </p>
+
+      <p>
+        Hindi rin nakaligtas sa pagbabago ang mga institusyon ng pamahalaan. Ayon kay Morton, inilagay sa ilalim ng tinawag na protective custody ang mga tanggapan ng pamahalaang Komonwelt. Pansamantalang sinuspinde ang mga hukuman, at kinuha ng mga Hapones ang kontrol sa ilang serbisyong pampubliko. Naglabas din sila ng iba't ibang lisensya at pahintulot upang makontrol ang mga gawaing pang-ekonomiya sa mga isla.
+      </p>
+
+      <p>
+        Ipinapakita ng mga pangyayaring ito na ang pananakop ay hindi lamang tungkol sa pagkontrol sa mga lansangan at gusali. Kasama rin dito ang pagbabago sa pamamahala, ekonomiya, komunikasyon, at pang-araw-araw na gawain ng mga tao. Ang Maynila na dating sentro ng pamahalaang Komonwelt ay napasailalim na ngayon sa kapangyarihan ng hukbong Hapones.
+      </p>
+
+      <p>
+        Para sa mga ordinaryong mamamayan, nangangahulugan ito ng pamumuhay sa ilalim ng mga bagong patakaran at paghihigpit. Ang pagpunta sa iba't ibang lugar, pagpapatakbo ng negosyo, pag-aaral, at iba pang karaniwang gawain ay naapektuhan ng presensiya ng mga mananakop. May mga taong napilitang lumikas, may mga pamilyang nawalan ng kabuhayan, at may mga mamamayang kinailangang mag-adjust sa bagong kalagayan ng lungsod.
+      </p>
+
+      <p>
+        Hindi rin maikakaila ang pagkasira ng ilang bahagi ng Maynila bago pa man tuluyang mapasakamay ng mga Hapones. Sa salaysay ni Morton, inilarawan ang malawakang sunog, mga gusaling nasira, at mga kagamitang naiwan sa lungsod. Ang dating maayos na kabisera ay naging isang lugar na may mga bakas ng pambobomba at kaguluhan. Hindi lamang mga estruktura ang naapektuhan ng digmaan. Kasama rin dito ang mga kabuhayan at mga pamayanang umaasa sa maayos na takbo ng lungsod.
+      </p>
+
+      <p>
+        Gayunman, mahalagang tandaan na ang pagbagsak ng Maynila noong Enero 2 ay hindi nangangahulugang natapos na ang pagtatanggol ng Pilipinas. Sa katunayan, nagpatuloy ang paglaban ng mga sundalong Pilipino at Amerikano sa Bataan at Corregidor. Ang mga lugar na ito ay naging mahahalagang bahagi ng kasunod na yugto ng digmaan.
+      </p>
+
+      <p>
+        Nagsimula ang pagtatanggol sa Bataan noong Enero 7, 1942 at nagpatuloy hanggang Abril 9 ng parehong taon. Nagsilbi itong huling pangunahing linya ng depensa ng mga puwersang Pilipino at Amerikano sa Luzon. Sa panahong ito, naging mahalaga rin ang tulong ng mga kababaihan sa mga pagamutan at tanggapan. Hindi lamang sa larangan ng labanan nakilahok ang mga Pilipino; marami rin ang tumulong sa pangangalaga sa mga sugatan at sa pagpapatakbo ng mga gawaing kailangan sa panahon ng digmaan (NHCP, 2021).
+      </p>
+
+      <p>
+        Noong Abril 9, 1942, sumuko ang mga tagapagtanggol ng Bataan. Sinundan ito ng sapilitang pagpapamartsa sa mga bilanggo ng digmaan na nakilala bilang Bataan Death March. Samantala, ang Corregidor, na matatagpuan sa bunganga ng Look ng Maynila, ay patuloy na naging mahalagang lugar ng pagtatanggol. Matapos ang sunod-sunod na pambobomba, nakarating ang mga puwersang Hapones sa isla noong Mayo 5, 1942 at tuluyan itong nasakop kinabukasan, Mayo 6.
+      </p>
+
+      <p>
+        Mahalagang paghiwalayin ang mga pangyayaring ito. Ang Enero 2, 1942 ay tumutukoy sa pagsakop sa Maynila. Ang Abril 9, 1942 ay ang pagsuko ng mga tagapagtanggol ng Bataan, samantalang ang Mayo 6, 1942 ay ang pagsakop sa Corregidor. Magkakaugnay man ang mga ito bilang bahagi ng pananakop ng Japan sa Pilipinas, magkakaiba ang kanilang pangyayari at kahalagahan sa kasaysayan.
+      </p>
+
+      <p>
+        Sa mga sumunod na taon, nagpatuloy ang pamamahala ng mga Hapones sa Pilipinas. Naranasan ng mga Pilipino ang iba't ibang epekto ng pananakop, kabilang ang kakulangan sa mga pangunahing pangangailangan, paghihigpit sa kalayaan, at patuloy na panganib dulot ng digmaan. Sa kabila nito, hindi nawala ang paglaban. Maraming Pilipino ang sumali sa mga kilusang gerilya at nagpatuloy sa pagtatanggol sa kalayaan ng bansa sa iba't ibang paraan.
+      </p>
+
+      <p>
+        Mahigit walong dekada na ang lumipas mula nang mapasakamay ng mga Hapones ang Maynila. Nagbago na ang anyo ng lungsod, muling itinayo ang mga gusaling nasira, at nagpatuloy ang buhay ng mga mamamayan. Ngunit nananatiling mahalagang bahagi ng kasaysayan ng Pilipinas ang mga pangyayaring naganap noong Enero 2, 1942.
+      </p>
+
+      <p>
+        Sa pagbabalik-tanaw sa araw na ito, hindi lamang natin inaalala ang pagpasok ng mga sundalong Hapones sa kabisera. Inaalala rin natin ang isang lungsod na nawalan ng dating kalayaan, ang mga mamamayang naapektuhan ng digmaan, at ang mga pagbabagong naganap sa pamahalaan at lipunan. Ang mga tala at retrato mula sa panahong iyon, gaya ng mga inilathala sa Mga Kulay ng Digmaan ng National Historical Commission of the Philippines, ay nagsisilbing mahalagang patunay na ang mga pangyayaring ito ay hindi dapat mawala sa ating kamalayan.
+      </p>
+
+      <p>
+        Ang kasaysayan ng Maynila noong 1942 ay paalala na ang digmaan ay hindi lamang nasusukat sa pagpasok ng mga sundalo, pagkuha ng mga teritoryo, o pagkatalo ng isang hukbo. Makikita rin ang tunay nitong epekto sa pagbabago ng buhay ng mga ordinaryong mamamayan at sa pagkawala ng kalayaang matagal nang pinahahalagahan ng isang bansa.
+      </p>
+
+      <p>
+        Ang Enero 2, 1942 ay higit pa sa petsa ng pagbagsak ng isang lungsod. Isa itong mahalagang yugto sa kasaysayan ng Pilipinas, kung kailan ang kabisera ay napasailalim sa dayuhang kapangyarihan at nagsimula ang panibagong kabanata ng pananakop.
+      </p>
+
+      <p class="closing-paragraph">
+        Sa paggunita natin sa araw na ito, mahalagang patuloy na balikan ang nakaraan. Sapagkat ang pag-alala sa kasaysayan ay hindi lamang tungkol sa pag-alam kung ano ang nangyari. Ito rin ay tungkol sa pag-unawa kung paano naapektuhan ng mga pangyayaring iyon ang ating bansa at kung bakit mahalagang pahalagahan ang kalayaan at kapayapaang mayroon tayo ngayon.
+      </p>
+
+    </article>
+
+    <div class="article-end">
+      <p>END OF ARTICLE</p>
+
+      <a class="back-link" href="../publications.html?category=documentary">
+        &larr; BACK TO DOCUMENTARY PUBLICATIONS
+      </a>
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+
+  <footer class="site-footer">
+
+    <h2 class="footer-title">artikulo ni gio</h2>
+
+    <p class="footer-subtitle">
+      INDEPENDENT DIGITAL PUBLICATION
+    </p>
+
+    <div class="footer-links">
+      <a href="../index.html">HOME</a>
+      <a href="../about.html">ABOUT THE FOUNDER</a>
+      <a href="../publications.html">PUBLICATIONS</a>
+      <a href="../academic.html">ACADEMIC WORKS</a>
+      <a href="../submissions.html">SUBMISSIONS</a>
+      <a href="../archives.html">ARCHIVES</a>
+      <a href="../contact.html">CONTACT</a>
+    </div>
+
+    <p class="copyright">
+      &copy; <span id="currentYear"></span> artikulo ni gio.
+      All rights reserved.
+    </p>
+
+  </footer>
+
+  <!-- JAVASCRIPT -->
+
+  <script>
+
+    // NAVIGATION MENU
+
+    const menuButton = document.getElementById("menuButton");
+    const menuPanel = document.getElementById("menuPanel");
+
+    menuButton.addEventListener("click", function() {
+
+      const isOpen = menuPanel.classList.toggle("open");
+
+      menuButton.classList.toggle("active", isOpen);
+      menuButton.setAttribute("aria-expanded", isOpen);
+
+      menuButton.setAttribute(
+        "aria-label",
+        isOpen ? "Close navigation menu" : "Open navigation menu"
+      );
+
+    });
+
+    document.querySelectorAll(".menu-links a").forEach(function(link) {
+
+      link.addEventListener("click", function() {
+
+        menuPanel.classList.remove("open");
+        menuButton.classList.remove("active");
+
+        menuButton.setAttribute("aria-expanded", "false");
+        menuButton.setAttribute("aria-label", "Open navigation menu");
+
+      });
+
+    });
+
+    // CURRENT YEAR
+
+    document.getElementById("currentYear").textContent =
+      new Date().getFullYear();
+
+    // NATIVE ARTICLE SHARING
+
+    const shareButton = document.getElementById("shareArticle");
+    const shareStatus = document.getElementById("shareStatus");
+
+    const articleTitle = "PAGGUNITA SA PAGBAGSAK NG MAYNILA (1942)";
+    const articleUrl = window.location.href;
+
+    shareButton.addEventListener("click", async function() {
+
+      const shareData = {
+        title: articleTitle + " | artikulo ni gio",
+        text: "Read this documentary article by Pelagio Monares Jr.",
+        url: articleUrl
+      };
+
+      shareStatus.textContent = "";
+
+      if (navigator.share) {
+
+        try {
+
+          await navigator.share(shareData);
+
+          shareStatus.textContent = "Thank you for sharing this article!";
+
+        } catch (error) {
+
+          if (error.name !== "AbortError") {
+            shareStatus.textContent =
+              "Unable to open sharing options. Please try again.";
+          }
+
+        }
+
+      } else {
+
+        try {
+
+          await navigator.clipboard.writeText(articleUrl);
+
+          shareStatus.textContent = "ARTICLE LINK COPIED! You can now share it.";
+
+        } catch (error) {
+
+          shareStatus.textContent =
+            "Please copy the article link from your browser address bar.";
+
+        }
+
+      }
+
+    });
+
+  </script>
+
+</body>
+</html>
+
