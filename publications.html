@@ -56,7 +56,7 @@
       z-index: -1;
     }
 
-    h1, h2, h3, h4, .brand-name {
+    h1, h2, h3, h4 {
       font-family: "League Spartan", sans-serif;
       font-weight: 700;
       line-height: 1.2;
@@ -69,6 +69,10 @@
 
     button {
       font: inherit;
+    }
+
+    [hidden] {
+      display: none !important;
     }
 
     /* HEADER */
@@ -495,7 +499,7 @@
 
 <body>
 
-  <!-- HEADER AND HAMBURGER MENU -->
+  <!-- HEADER -->
 
   <header class="site-header">
     <div class="header-inner">
@@ -529,7 +533,7 @@
     </nav>
   </header>
 
-  <!-- HOMEPAGE BANNER -->
+  <!-- BANNER -->
 
   <section class="hero">
     <img class="banner" src="banner.png"
@@ -556,7 +560,7 @@
 
     <section class="section" id="categories">
 
-      <!-- PUBLICATION CATEGORY HOME -->
+      <!-- CATEGORY HOME -->
 
       <div id="categoryHome">
 
@@ -610,8 +614,6 @@
             <span class="category-arrow">EXPLORE FEATURES &rarr;</span>
           </a>
 
-          <!-- DOCUMENTARY NOW HAS ITS OWN PAGE -->
-
           <a class="category-card" href="documentary.html">
             <span class="category-number">05 / PUBLICATION CATEGORY</span>
             <h3>Documentary</h3>
@@ -647,7 +649,7 @@
 
       </div>
 
-      <!-- TEMPORARY LISTING FOR OTHER CATEGORIES -->
+      <!-- CATEGORY LISTING -->
 
       <div id="categoryListing" hidden>
 
@@ -750,7 +752,7 @@
 
     });
 
-    // CATEGORY DISPLAY FOR CATEGORIES WITHOUT SEPARATE PAGES
+    // CATEGORY INFORMATION
 
     const categories = {
 
@@ -780,18 +782,23 @@
 
     };
 
+    // DISPLAY SELECTED CATEGORY
+
     const params = new URLSearchParams(window.location.search);
-    const selectedCategory = params.get("category");
+
+    const selectedCategory = (
+      params.get("category") || ""
+    ).trim().toLowerCase();
 
     const categoryHome = document.getElementById("categoryHome");
     const categoryListing = document.getElementById("categoryListing");
 
-    if (selectedCategory && categories[selectedCategory]) {
+    if (categories[selectedCategory]) {
+
+      const category = categories[selectedCategory];
 
       categoryHome.hidden = true;
       categoryListing.hidden = false;
-
-      const category = categories[selectedCategory];
 
       document.getElementById("categoryTitle").textContent =
         category.title;
@@ -801,15 +808,14 @@
 
       document.title = category.title + " | artikulo ni gio";
 
-    } else if (selectedCategory) {
+    } else {
 
-      categoryHome.innerHTML =
-        '<h2 class="section-heading">Category Not Found</h2>' +
-        '<p class="section-description">' +
-        'The requested publication category does not exist.' +
-        '</p>' +
-        '<a class="back-link" href="publications.html">' +
-        '← RETURN TO PUBLICATIONS</a>';
+      // SHOW CATEGORY HOME WHEN THERE IS NO VALID CATEGORY
+
+      categoryHome.hidden = false;
+      categoryListing.hidden = true;
+
+      document.title = "Publications | artikulo ni gio";
 
     }
 
