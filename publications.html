@@ -590,8 +590,6 @@
             <span class="category-arrow">EXPLORE OPINION &rarr;</span>
           </a>
 
-          <!-- LITERARY NOW HAS ITS OWN PAGE -->
-
           <a class="category-card" href="literary.html">
             <span class="category-number">03 / PUBLICATION CATEGORY</span>
             <h3>Literary</h3>
@@ -612,7 +610,9 @@
             <span class="category-arrow">EXPLORE FEATURES &rarr;</span>
           </a>
 
-          <a class="category-card" href="publications.html?category=documentary">
+          <!-- DOCUMENTARY NOW HAS ITS OWN PAGE -->
+
+          <a class="category-card" href="documentary.html">
             <span class="category-number">05 / PUBLICATION CATEGORY</span>
             <h3>Documentary</h3>
             <p>
@@ -647,7 +647,7 @@
 
       </div>
 
-      <!-- TEMPORARY LISTING FOR THE OTHER FIVE CATEGORIES -->
+      <!-- TEMPORARY LISTING FOR OTHER CATEGORIES -->
 
       <div id="categoryListing" hidden>
 
@@ -750,7 +750,7 @@
 
     });
 
-    // TEMPORARY CATEGORY DISPLAY FOR OTHER CATEGORIES
+    // CATEGORY DISPLAY FOR CATEGORIES WITHOUT SEPARATE PAGES
 
     const categories = {
 
@@ -770,12 +770,6 @@
         title: "Features",
         description:
           "Stories about people, communities, experiences, culture, and subjects worth exploring."
-      },
-
-      documentary: {
-        title: "Documentary",
-        description:
-          "Documented accounts, narratives, and presentations of events, experiences, and realities."
       },
 
       specialized: {
